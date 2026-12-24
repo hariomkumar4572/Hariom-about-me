@@ -387,3 +387,37 @@ circle.gauge__track { stroke-width: 5; }
   .case-hero__phones .device--phone:nth-child(3) { display: none; }
   .tilt, .tilt--left { transform: none !important; }
 }
+
+/* ---------- in motion: screen recordings and the synthetic echo ---------- */
+.reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
+.reel { margin: 0; display: grid; gap: .9rem; justify-items: center; align-content: start; text-align: center; }
+.reel .device--phone { width: min(100%, 240px); }
+.reel video { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1298; border-radius: 30px; background: #E9F4FB; }
+.reel figcaption { font-size: .92rem; color: var(--mist-soft); max-width: 30ch; }
+.reel figcaption b { display: block; color: var(--mist); font-size: 1rem; margin-bottom: .15rem; }
+.reels__ctl { margin-top: 1.4rem; text-align: center; }
+@media (max-width: 899px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.echo-live { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; max-width: 940px; margin-inline: auto; }
+.echo-live__fig { margin: 0; display: grid; gap: .9rem; }
+.echo-live__fig figcaption { font-size: .95rem; color: var(--mist-soft); }
+.echo-scope { aspect-ratio: 1; border-radius: 18px; overflow: clip; background: #000; border: 1px solid rgb(255 255 255 / .12); }
+.echo-scope video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.echo-flip { --f: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.echo-flip__img {
+  display: block; aspect-ratio: 1; border-radius: 14px; border: 1px solid rgb(255 255 255 / .12); image-rendering: pixelated;
+  background: #000 url("../assets/cinema/echo-efcam-sprite.webp") no-repeat; background-size: 900% 200%;
+  background-position: calc(var(--f) * 12.5%) 0%;
+}
+.echo-flip__img--cam { background-position-y: 100%; }
+@media (max-width: 699px) { .echo-live { grid-template-columns: minmax(0, 1fr); } }
+
+/* gentle scroll-driven reveals; decorative, so browsers without them just show everything */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .case-sec__head, .reel, .echo-live__fig, .paper-fig, .challenge, .spec > li {
+      animation: case-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes case-rise { from { opacity: 0; translate: 0 40px; } }

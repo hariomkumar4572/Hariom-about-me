@@ -8,11 +8,17 @@ import { initJourney } from './journey.js';
 import { initDesk } from './desk.js';
 import { initTour } from './tour.js';
 import { initGame } from './game.js';
+import { runIntro, splitHeadings, linkHeroScroll, initChapters } from './cinema.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (sel) => document.querySelector(sel);
 
 applyProjectLinks();
+
+/* ---------- cinematic layer: intro (first visit), split titles, project chapters ---------- */
+const introDone = runIntro();
+splitHeadings();
+initChapters({ reducedMotion });
 
 /* ---------- live IST clock ---------- */
 {
@@ -81,6 +87,7 @@ function goTo(id, then) {
 
 /* ---------- desk shortcuts (work as plain links without JS) ---------- */
 let desk = null; // the 3D scene, once it has loaded
+linkHeroScroll(() => desk);
 const lampBtn = $('[data-desk="lamp"]');
 function setLampUi(on) {
   lampBtn.setAttribute('aria-pressed', String(on));
@@ -131,16 +138,26 @@ async function loadScene() {
       label: $('#stage-label'),
       reducedMotion,
       lite,
+      cinematic: true,
       onAction: (name) => actions[name]?.(),
       onLamp: setLampUi,
     });
     requestAnimationFrame(() => stage.classList.add('is-live'));
+    // the establishing shot plays as the intro fades out (or straight away on later visits)
+    introDone.then(() => desk.establish());
   } catch (err) {
     // The static picture stays; nothing else depends on the scene.
     console.warn('3D desk unavailable, showing the picture instead.', err);
   }
 }
 
+// Build the scene once the page has loaded and the intro (if any) is fading out,
+// so the intro keeps its frames; the matching poster covers the wait.
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
-if (document.readyState === 'complete') idle(loadScene);
-else window.addEventListener('load', () => idle(loadScene), { once: true });
+const pageLoaded = document.readyState === 'complete'
+  ? Promise.resolve()
+  : new Promise((r) => window.addEventListener('load', r, { once: true }));
+Promise.all([pageLoaded, introDone]).then(([, introRan]) => {
+  // after an intro, wait for its fade-out to finish first
+  setTimeout(() => idle(loadScene, { timeout: 1200 }), introRan ? 1000 : 0);
+});

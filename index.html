@@ -3,7 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script>
+    // js flag, plus: play the cinematic intro once per visit (not with reduced motion or a deep link)
+    (function (d) {
+      d.classList.replace('no-js', 'js');
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('introSeen') && !location.hash) d.classList.add('intro-pending');
+        else d.classList.add('hero-enter');
+      } catch (e) { d.classList.add('hero-enter'); }
+    })(document.documentElement);
+  </script>
 
   <title>Er. Hariom Kumar Ray · Practical AI, RAG and machine learning</title>
   <meta name="description" content="Er. Hariom Kumar Ray is a Computer Science and Engineering (AI) undergraduate at GEC Munger, Bihar, who builds practical AI: RAG chatbots, AI agents and machine learning. Open to AI/ML and Generative AI roles and internships.">
@@ -37,7 +46,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/case.css">
-  <link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/cinema.css">
+  <link rel="preload" as="image" href="assets/hero-poster.webp" media="(max-width: 899px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-poster-wide.webp" media="(min-width: 900px)" fetchpriority="high">
 
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
   <script type="module" src="js/main.js"></script>
@@ -117,9 +128,12 @@
 
         <div class="hero__stage">
           <figure class="stage" id="stage">
-            <img class="stage__poster" src="assets/hero-poster.webp" width="1280" height="960"
+            <picture>
+              <source media="(min-width: 900px)" srcset="assets/hero-poster-wide.webp" width="1600" height="900">
+              <img class="stage__poster" src="assets/hero-poster.webp" width="1280" height="960"
                  alt="Hariom's study desk at dusk: a lit desk lamp, a monitor showing Python code, a notebook, a steel chai glass, a plant and a paper hospital token, beside a window over the Ganga at Munger."
                  fetchpriority="high" decoding="async">
+            </picture>
             <div class="stage__canvas" id="stage-canvas"></div>
             <p class="stage__label" id="stage-label" aria-hidden="true"></p>
             <p class="stage__hint js-only" aria-hidden="true">Hover or tap the desk</p>
@@ -133,6 +147,7 @@
           </div>
         </div>
       </div>
+      <a class="hero__cue" href="#work" tabindex="-1" aria-hidden="true"><i></i>Scroll</a>
     </section>
 
     <!-- ============================== PROJECTS ============================== -->
@@ -143,58 +158,293 @@
           <p>Two major projects with full case studies: EchoAI, explainable deep learning for heart ultrasound, and ApnaGo, a full-stack bus app. Then an interview agent built on Gemini, a machine learning study and a hospital token system.</p>
         </header>
 
-        <!-- ===== Featured: the two major projects, each with its own case-study page ===== -->
+        <!-- ===== Featured: the two major projects as scroll-driven chapters. Each also has its own case-study page.
+             Wide screens with motion: a sticky stage that changes scene as you scroll. Otherwise: the steps simply stack. ===== -->
         <div class="featured">
-          <article class="feat feat--echo" id="echoai" aria-labelledby="f1-title">
-            <div class="feat__text">
-              <p class="feat__kicker">AI · Deep learning · Explainable AI · College team project</p>
-              <h3 id="f1-title">EchoAI <span class="feat__full">An Explainable Multi-Task Deep Learning Framework for Automated Echocardiography Analysis</span></h3>
-              <p>Reads heart ultrasound images and videos: a U-Net outlines the left ventricle, Grad-CAM and Integrated Gradients show what the model looked at, and a FastAPI + React app runs it all. EF estimation with R(2+1)D-18 is still training.</p>
-              <dl class="feat__facts" aria-label="CAMUS LV segmentation, test set of 50 patients and 200 images">
-                <div><dt>Dice</dt><dd>0.9406</dd></div>
-                <div><dt>IoU</dt><dd>0.8899</dd></div>
-                <div><dt>HD95</dt><dd>3.66 <small>mm</small></dd></div>
-              </dl>
-              <ul class="tags" aria-label="Technology">
-                <li>Python</li><li>PyTorch</li><li>U-Net</li><li>R(2+1)D-18</li><li>OpenCV</li><li>FastAPI</li><li>React</li><li>Explainable AI</li>
-              </ul>
-              <p class="feat__cta">
-                <a class="btn btn--primary" href="projects/echoai.html">Read the EchoAI case study</a>
-                <span class="muted">CAMUS test set · 50 patients, 200 images</span>
-              </p>
+
+          <!-- ================= EchoAI ================= -->
+          <article class="chapter chapter--echo" id="echoai" aria-labelledby="f1-title" data-chapter style="--n: 5">
+            <div class="chapter__track">
+              <div class="chapter__stage">
+                <p class="chapter__mark" aria-hidden="true"><span>Feature 01</span> EchoAI</p>
+                <ol class="chapter__steps">
+
+                  <li class="ch-step" data-step="0">
+                    <div class="ch-step__text">
+                      <p class="feat__kicker">AI · Deep learning · Explainable AI · College team project</p>
+                      <h3 id="f1-title" class="ch-title">EchoAI <span class="feat__full">An Explainable Multi-Task Deep Learning Framework for Automated Echocardiography Analysis</span></h3>
+                      <p>Reads heart ultrasound images and videos: a U-Net outlines the left ventricle, Grad-CAM and Integrated Gradients show what the model looked at, and a FastAPI + React app runs it all. EF estimation with R(2+1)D-18 is still training.</p>
+                      <p class="ch-scroll-hint js-only" aria-hidden="true">Scroll to play the story</p>
+                    </div>
+                    <figure class="ch-step__visual">
+                      <div class="scope">
+                        <video class="scope__video" data-autoplay muted loop playsinline preload="none" loading="lazy" width="512" height="512" poster="assets/cinema/echo-phantom-poster.webp" aria-label="Synthetic phantom echo video: a dark ultrasound sector with an oval cavity that grows and shrinks like a heartbeat.">
+                          <source src="assets/cinema/echo-phantom.webm" type="video/webm">
+                          <source src="assets/cinema/echo-phantom.mp4" type="video/mp4">
+                        </video>
+                        <span class="scope__sweep" aria-hidden="true"></span>
+                        <span class="scope__tag">Synthetic · not patient data</span>
+                      </div>
+                      <figcaption>EchoAI’s own synthetic phantom from its demo set, drawn by a script. Real CAMUS and EchoNet images are licensed for research only, so they stay off this site.</figcaption>
+                    </figure>
+                  </li>
+
+                  <li class="ch-step" data-step="1">
+                    <div class="ch-step__text">
+                      <p class="ch-kicker">01 · Segmentation</p>
+                      <h4 class="ch-h">Outlining the left ventricle</h4>
+                      <p>A U-Net labels every pixel with one of the three CAMUS classes: the cavity, the heart wall and the atrium. Scroll to sweep the prediction across the image.</p>
+                      <p class="ch-note">Shown: EchoAI’s U-Net code on a synthetic look-alike image (a smoke-test model). The real test scores come at the end.</p>
+                    </div>
+                    <figure class="ch-step__visual">
+                      <div class="seg-view" data-wipe>
+                        <img src="assets/cinema/echo-seg-image.webp" alt="Synthetic test image: a bright oval with a smaller oval below it, on noise." width="416" height="416" loading="lazy">
+                        <img class="seg-view__pred" src="assets/cinema/echo-seg-prediction.webp" alt="U-Net prediction on the same image: cavity in red, wall in green, atrium in blue." width="416" height="416" loading="lazy">
+                        <span class="seg-view__line" aria-hidden="true"></span>
+                        <span class="seg-view__lab seg-view__lab--l" aria-hidden="true">Input</span>
+                        <span class="seg-view__lab seg-view__lab--r" aria-hidden="true">U-Net</span>
+                      </div>
+                      <ul class="legend" aria-label="Colour key">
+                        <li><i style="--c: #E8857F"></i>Cavity</li><li><i style="--c: #5FA35C"></i>Wall</li><li><i style="--c: #6F9FC9"></i>Atrium</li>
+                      </ul>
+                      <figcaption>Synthetic data. Real echo frames are not shown.</figcaption>
+                    </figure>
+                  </li>
+
+                  <li class="ch-step" data-step="2">
+                    <div class="ch-step__text">
+                      <p class="ch-kicker">02 · Explainable AI</p>
+                      <h4 class="ch-h">Showing where the model looked</h4>
+                      <p>Grad-CAM turns the gradients inside the network into a heat map. Scroll to step through a video frame by frame: warm colours mark what the EF model was most sensitive to.</p>
+                      <p class="ch-note">Real output of EchoAI’s Grad-CAM and Integrated Gradients code, run on synthetic data with smoke-test models. It shows model sensitivity, not clinical reasoning.</p>
+                    </div>
+                    <figure class="ch-step__visual">
+                      <div class="flip" data-flip data-frames="0,4,8,14,17,21,27,31,35">
+                        <div class="flip__pane"><span class="flip__img flip__img--raw" role="img" aria-label="Synthetic video frame"></span><span class="flip__cap">Frame</span></div>
+                        <div class="flip__pane"><span class="flip__img flip__img--cam" role="img" aria-label="Grad-CAM heat map for the same frame"></span><span class="flip__cap">Grad-CAM</span></div>
+                        <p class="flip__count" aria-hidden="true">frame <b data-flip-label>0</b> / 35</p>
+                      </div>
+                      <ul class="xai-row">
+                        <li><img src="assets/cinema/echo-seg-cam1.webp" alt="Grad-CAM for the cavity class on a synthetic image" width="416" height="416" loading="lazy"><span>Grad-CAM · cavity</span></li>
+                        <li><img src="assets/cinema/echo-seg-cam2.webp" alt="Grad-CAM for the wall class on a synthetic image" width="416" height="416" loading="lazy"><span>Grad-CAM · wall</span></li>
+                        <li><img src="assets/cinema/echo-seg-ig.webp" alt="Integrated Gradients attribution for the cavity class on a synthetic image" width="416" height="416" loading="lazy"><span>Integrated Gradients</span></li>
+                      </ul>
+                      <figcaption>Synthetic data from the project’s explainability checks.</figcaption>
+                    </figure>
+                  </li>
+
+                  <li class="ch-step" data-step="3">
+                    <div class="ch-step__text">
+                      <p class="ch-kicker">03 · Workflow</p>
+                      <h4 class="ch-h">From upload to report</h4>
+                      <p>A FastAPI backend checks every upload, runs the models as background jobs and keeps a history. A React dashboard shows the results and writes a PDF report.</p>
+                    </div>
+                    <figure class="ch-step__visual">
+                      <ol class="pipeline" data-flow>
+                        <li><b>Upload</b><span>PNG, JPEG or NIfTI images; AVI or MP4 videos</span></li>
+                        <li><b>Validate</b><span>File signature check and a full decode</span></li>
+                        <li><b>Preprocess</b><span>Resize, normalise, sample video frames</span></li>
+                        <li><b>Models</b><span>U-Net segmentation · R(2+1)D-18 EF (still training)</span></li>
+                        <li><b>Explain</b><span>Grad-CAM and Integrated Gradients</span></li>
+                        <li><b>Report</b><span>Results, history and a PDF</span></li>
+                      </ol>
+                      <figcaption>The pipeline as built in the EchoAI app.</figcaption>
+                    </figure>
+                  </li>
+
+                  <li class="ch-step" data-step="4">
+                    <div class="ch-step__text">
+                      <p class="ch-kicker">04 · Results</p>
+                      <h4 class="ch-h">Measured on the CAMUS test set</h4>
+                      <dl class="feat__facts metrics" aria-label="CAMUS LV segmentation, test set of 50 patients and 200 images">
+                        <div><dt>Dice</dt><dd data-count="0.9406" data-dec="4">0.9406</dd></div>
+                        <div><dt>IoU</dt><dd data-count="0.8899" data-dec="4">0.8899</dd></div>
+                        <div><dt>HD95</dt><dd><span data-count="3.66" data-dec="2">3.66</span> <small>mm</small></dd></div>
+                      </dl>
+                      <p>50 patients and 200 images the model never saw in training (95% CI for Dice: 0.934 to 0.947). EF estimation is still training.</p>
+                      <ul class="tags" aria-label="Technology">
+                        <li>Python</li><li>PyTorch</li><li>U-Net</li><li>R(2+1)D-18</li><li>OpenCV</li><li>FastAPI</li><li>React</li><li>Explainable AI</li>
+                      </ul>
+                      <p class="feat__cta">
+                        <a class="btn btn--primary" href="projects/echoai.html">Read the EchoAI case study</a>
+                        <span class="muted">CAMUS test set · 50 patients, 200 images</span>
+                      </p>
+                    </div>
+                    <figure class="ch-step__visual">
+                      <div class="plate"><img src="assets/projects/echoai/fig-chart-test.webp" alt="Bar chart of mean per-image test scores with 95% confidence intervals. CAMUS LV U-Net on 200 images: Dice 0.941, IoU 0.890, precision 0.935, recall 0.950. EchoNet LV U-Net on 2,552 frames: Dice 0.925, IoU 0.863, precision 0.917, recall 0.940." width="1400" height="663" loading="lazy"></div>
+                      <figcaption>Mean per-image test scores with 95% confidence intervals, from the project’s evaluation.</figcaption>
+                    </figure>
+                  </li>
+                </ol>
+                <ol class="chapter__rail js-only" aria-label="EchoAI chapter steps">
+                  <li><button type="button" data-go="0">Overview</button></li>
+                  <li><button type="button" data-go="1">Segmentation</button></li>
+                  <li><button type="button" data-go="2">Explainable AI</button></li>
+                  <li><button type="button" data-go="3">Workflow</button></li>
+                  <li><button type="button" data-go="4">Results</button></li>
+                </ol>
+                <button class="chapter__pause js-only" type="button" data-pause>Pause videos</button>
+              </div>
             </div>
-            <a class="feat__visual" href="projects/echoai.html" tabindex="-1" aria-hidden="true">
-              <span class="device device--browser tilt">
-                <span class="device__bar"><i></i><i></i><i></i><span>EchoAI · Dashboard</span></span>
-                <img src="assets/projects/echoai/app-dashboard-sm.webp" alt="" width="800" height="500" loading="lazy">
-              </span>
-            </a>
           </article>
 
-          <article class="feat feat--apna" id="apnago" aria-labelledby="f2-title">
-            <a class="feat__visual" href="projects/apnago.html" tabindex="-1" aria-hidden="true">
-              <span class="feat__phones">
-                <span class="device device--phone tilt tilt--left"><img src="assets/projects/apnago/ph-city-bus-sm.webp" alt="" width="320" height="693" loading="lazy"></span>
-                <span class="device device--phone"><img src="assets/projects/apnago/ph-home-sm.webp" alt="" width="320" height="693" loading="lazy"></span>
-                <span class="device device--phone tilt"><img src="assets/projects/apnago/ph-profile-card-sm.webp" alt="" width="320" height="693" loading="lazy"></span>
-              </span>
-            </a>
-            <div class="feat__text">
-              <p class="feat__kicker">Mobile app · Full stack · Darbhanga, Bihar</p>
-              <h3 id="f2-title">ApnaGo <span class="feat__full">Smart Bus Transportation Application</span></h3>
-              <p>A React Native passenger app with OTP sign-in, bus search, maps, bus rental booking, signed QR cards, SOS and a wallet, backed by a Node.js and Express API on SQLite, plus an admin web console.</p>
-              <dl class="feat__facts">
-                <div><dt>App screens</dt><dd>~50</dd></div>
-                <div><dt>Database tables</dt><dd>28</dd></div>
-                <div><dt>User roles</dt><dd>4</dd></div>
-              </dl>
-              <ul class="tags" aria-label="Technology">
-                <li>React Native</li><li>Expo</li><li>TypeScript</li><li>Expo Router</li><li>Node.js</li><li>Express.js</li><li>JWT</li><li>Zod</li>
-              </ul>
-              <p class="feat__cta">
-                <a class="btn btn--primary" href="projects/apnago.html">Read the ApnaGo case study</a>
-                <span class="muted">Runs on demo data for now</span>
-              </p>
+          <!-- ================= ApnaGo ================= -->
+          <article class="chapter chapter--apna" id="apnago" aria-labelledby="f2-title" data-chapter style="--n: 7">
+            <div class="chapter__track">
+              <div class="chapter__stage">
+                <p class="chapter__mark" aria-hidden="true"><span>Feature 02</span> ApnaGo</p>
+                <ol class="chapter__steps">
+
+                  <li class="ch-step" data-step="0">
+                    <div class="ch-step__text">
+                      <p class="feat__kicker">Mobile app · Full stack · Darbhanga, Bihar</p>
+                      <h3 id="f2-title" class="ch-title">ApnaGo <span class="feat__full">Smart Bus Transportation Application</span></h3>
+                      <p>A React Native passenger app with OTP sign-in, bus search, maps, bus rental booking, signed QR cards, SOS and a wallet, backed by a Node.js and Express API on SQLite, plus an admin web console.</p>
+                      <dl class="feat__facts">
+                        <div><dt>App screens</dt><dd>~50</dd></div>
+                        <div><dt>Database tables</dt><dd>28</dd></div>
+                        <div><dt>User roles</dt><dd>4</dd></div>
+                      </dl>
+                    </div>
+                    <figure class="ch-step__visual">
+                      <span class="feat__phones trio">
+                        <span class="device device--phone"><img src="assets/projects/apnago/ph-city-bus-sm.webp" alt="ApnaGo City Bus search screen" width="320" height="693" loading="lazy"></span>
+                        <span class="device device--phone"><img src="assets/projects/apnago/ph-home-sm.webp" alt="ApnaGo home screen" width="320" height="693" loading="lazy"></span>
+                        <span class="device device--phone"><img src="assets/projects/apnago/ph-profile-card-sm.webp" alt="ApnaGo profile card with a QR code" width="320" height="693" loading="lazy"></span>
+                      </span>
+                      <figcaption>Real screens from the app, on a demo passenger account.</figcaption>
+                    </figure>
+                  </li>
+
+                  <li class="ch-step" data-step="1">
+                    <div class="ch-step__text">
+                      <p class="ch-kicker">01 · Passenger app</p>
+                      <h4 class="ch-h">Sign in with a one-time code</h4>
+                      <p>A phone number, a six-digit code, then your profile. No SMS provider is connected yet, so the app runs in a clearly marked demo OTP mode that shows the code on screen.</p>
+                    </div>
+                    <figure class="ch-step__visual">
+                      <span class="device device--phone device--live">
+                        <video data-autoplay muted loop playsinline preload="none" loading="lazy" width="600" height="1298" poster="assets/cinema/apnago-signin-poster.webp" aria-label="Screen recording: onboarding, phone number, demo OTP auto-fill and the home screen.">
+                          <source src="assets/cinema/apnago-signin.webm" type="video/webm">
+                          <source src="assets/cinema/apnago-signin.mp4" type="video/mp4">
+                        </video>
+                      </span>
+                      <figcaption>Screen recording of the real app (Expo web build) on demo data.</figcaption>
+                    </figure>
+                  </li>
+
+                  <li class="ch-step" data-step="2">
+                    <div class="ch-step__text">
+                      <p class="ch-kicker">02 · Find a bus</p>
+                      <h4 class="ch-h">City buses and ApnaGo buses</h4>
+                      <p>Search routes and stops, open the ApnaGo Bus guides and see the passes. Darbhanga’s bus timetables are still being verified, so no live routes or fares are shown yet.</p>
+                    </div>
+                    <figure class="ch-step__visual">
+                      <span class="device device--phone device--live">
+                        <video data-autoplay muted loop playsinline preload="none" loading="lazy" width="600" height="1298" poster="assets/cinema/apnago-explore-poster.webp" aria-label="Screen recording: the home screen, the City Bus search and the ApnaGo Bus tab.">
+                          <source src="assets/cinema/apnago-explore.webm" type="video/webm">
+                          <source src="assets/cinema/apnago-explore.mp4" type="video/mp4">
+                        </video>
+                      </span>
+                      <figcaption>Screen recording of the real app (Expo web build) on demo data.</figcaption>
+                    </figure>
+                  </li>
+
+                  <li class="ch-step" data-step="3">
+                    <div class="ch-step__text">
+                      <p class="ch-kicker">03 · Bus rental</p>
+                      <h4 class="ch-h">Book a whole bus</h4>
+                      <p>Pick a bus size, then send a request for a wedding, tour or group trip. The fleet is placeholder data until an operator lists real buses, and the operator confirms each request.</p>
+                    </div>
+                    <figure class="ch-step__visual">
+                      <span class="device device--phone device--live">
+                        <video data-autoplay muted loop playsinline preload="none" loading="lazy" width="600" height="1298" poster="assets/cinema/apnago-rental-poster.webp" aria-label="Screen recording: the bookings tab, the demo bus fleet and the rental request form being filled in.">
+                          <source src="assets/cinema/apnago-rental.webm" type="video/webm">
+                          <source src="assets/cinema/apnago-rental.mp4" type="video/mp4">
+                        </video>
+                      </span>
+                      <figcaption>Screen recording of the real app. The form is filled in, not sent.</figcaption>
+                    </figure>
+                  </li>
+
+                  <li class="ch-step" data-step="4">
+                    <div class="ch-step__text">
+                      <p class="ch-kicker">04 · ID and wallet</p>
+                      <h4 class="ch-h">A profile card and a wallet</h4>
+                      <p>Every passenger gets a profile card with a signed QR code. The wallet only takes test top-ups for now: no real payment is made.</p>
+                    </div>
+                    <figure class="ch-step__visual">
+                      <span class="device device--phone device--live">
+                        <video data-autoplay muted loop playsinline preload="none" loading="lazy" width="600" height="1298" poster="assets/cinema/apnago-account-poster.webp" aria-label="Screen recording: the account screen, the profile card with its QR code and the wallet in test mode.">
+                          <source src="assets/cinema/apnago-account.webm" type="video/webm">
+                          <source src="assets/cinema/apnago-account.mp4" type="video/mp4">
+                        </video>
+                      </span>
+                      <figcaption>Screen recording of the real app on a demo account.</figcaption>
+                    </figure>
+                  </li>
+
+                  <li class="ch-step" data-step="5">
+                    <div class="ch-step__text">
+                      <p class="ch-kicker">05 · Admin</p>
+                      <h4 class="ch-h">An admin web console</h4>
+                      <p>The backend serves a console for operators: districts, the rental fleet, rental requests and wallet top-ups waiting for a check.</p>
+                    </div>
+                    <figure class="ch-step__visual">
+                      <span class="device device--browser browser-reel" data-reel>
+                        <span class="device__bar"><i></i><i></i><i></i><span>ApnaGo · Admin console</span></span>
+                        <span class="browser-reel__frames">
+                          <img src="assets/projects/apnago/web-admin-districts-sm.webp" alt="Admin console: districts" width="800" height="500" loading="lazy">
+                          <img src="assets/projects/apnago/web-admin-fleet-sm.webp" alt="Admin console: rental fleet" width="800" height="500" loading="lazy">
+                          <img src="assets/projects/apnago/web-admin-rentals-sm.webp" alt="Admin console: rental requests" width="800" height="500" loading="lazy">
+                          <img src="assets/projects/apnago/web-admin-topups-sm.webp" alt="Admin console: wallet top-ups to verify" width="800" height="500" loading="lazy">
+                        </span>
+                      </span>
+                      <figcaption>Screenshots of the admin console on demo data.</figcaption>
+                    </figure>
+                  </li>
+
+                  <li class="ch-step" data-step="6">
+                    <div class="ch-step__text">
+                      <p class="ch-kicker">06 · Driver and conductor</p>
+                      <h4 class="ch-h">Backend ready, apps next</h4>
+                      <p>The API already has device endpoints for the bus side. The driver and conductor apps themselves are not built yet.</p>
+                      <ul class="tags" aria-label="Technology">
+                        <li>React Native</li><li>Expo</li><li>TypeScript</li><li>Expo Router</li><li>Node.js</li><li>Express.js</li><li>JWT</li><li>Zod</li>
+                      </ul>
+                      <p class="feat__cta">
+                        <a class="btn btn--primary" href="projects/apnago.html">Read the ApnaGo case study</a>
+                        <span class="muted">Runs on demo data for now</span>
+                      </p>
+                    </div>
+                    <figure class="ch-step__visual">
+                      <div class="roles">
+                        <div class="role">
+                          <p class="role__name">Driver</p>
+                          <p class="chip chip--wip">API ready · app not built</p>
+                          <ul><li><code>POST /device/trip/start</code></li><li><code>POST /device/ping</code> <span>GPS position</span></li><li><code>POST /device/trip/end</code></li></ul>
+                        </div>
+                        <div class="role">
+                          <p class="role__name">Conductor</p>
+                          <p class="chip chip--wip">API ready · app not built</p>
+                          <ul><li><code>GET /verify</code> <span>check a ticket or pass QR</span></li><li><code>POST /device/card-fare</code> <span>charge a travel card</span></li></ul>
+                        </div>
+                      </div>
+                      <figcaption>Endpoints from the ApnaGo backend code.</figcaption>
+                    </figure>
+                  </li>
+                </ol>
+                <ol class="chapter__rail js-only" aria-label="ApnaGo chapter steps">
+                  <li><button type="button" data-go="0">Overview</button></li>
+                  <li><button type="button" data-go="1">Sign in</button></li>
+                  <li><button type="button" data-go="2">Find a bus</button></li>
+                  <li><button type="button" data-go="3">Bus rental</button></li>
+                  <li><button type="button" data-go="4">ID and wallet</button></li>
+                  <li><button type="button" data-go="5">Admin</button></li>
+                  <li><button type="button" data-go="6">Driver and conductor</button></li>
+                </ol>
+                <button class="chapter__pause js-only" type="button" data-pause>Pause videos</button>
+              </div>
             </div>
           </article>
         </div>

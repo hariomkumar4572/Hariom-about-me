@@ -310,6 +310,19 @@
             <figcaption><span class="tag-syn">Synthetic data</span><b>Sanity check.</b> As layers are randomised, the maps stop matching, which shows they depend on the trained weights.</figcaption>
           </figure>
         </div>
+        <div class="echo-live" style="margin-top: clamp(2.5rem, 5vw, 4rem)">
+          <figure class="echo-live__fig">
+            <div class="echo-scope"><video data-autoplay muted loop playsinline preload="none" loading="lazy" width="512" height="512" poster="../assets/cinema/echo-phantom-poster.webp" aria-label="Synthetic phantom echo video: a dark ultrasound sector with an oval cavity that grows and shrinks like a heartbeat."><source src="../assets/cinema/echo-phantom.webm" type="video/webm"><source src="../assets/cinema/echo-phantom.mp4" type="video/mp4"></video></div>
+            <figcaption><span class="tag-syn">Synthetic data</span><b>Demo video.</b> EchoAI&rsquo;s own synthetic phantom from its demo set, drawn by a script. It is not a patient scan.</figcaption>
+          </figure>
+          <figure class="echo-live__fig">
+            <div class="echo-flip" data-echo-flip data-frames="0,4,8,14,17,21,27,31,35">
+              <span class="echo-flip__img" role="img" aria-label="Synthetic video frame"></span>
+              <span class="echo-flip__img echo-flip__img--cam" role="img" aria-label="Grad-CAM heat map for the same frame"></span>
+            </div>
+            <figcaption><span class="tag-syn">Synthetic data</span><b>Grad-CAM over time.</b> Frame <span data-echo-flip-label>0</span> of 35: a synthetic video and the EF model&rsquo;s Grad-CAM for each frame, from the project&rsquo;s explainability checks with a smoke-test model.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 

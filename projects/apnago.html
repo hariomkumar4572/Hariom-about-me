@@ -95,7 +95,7 @@
     </section>
 
   <nav class="case-nav" aria-label="On this page">
-    <div class="wrap"><ul><li><a href="#overview">Overview</a></li><li><a href="#modules">Modules</a></li><li><a href="#features">Features</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#stack">Technology</a></li><li><a href="#implementation">Implementation</a></li><li><a href="#challenges">Challenges</a></li></ul></div>
+    <div class="wrap"><ul><li><a href="#overview">Overview</a></li><li><a href="#modules">Modules</a></li><li><a href="#features">Features</a></li><li><a href="#recordings">Recordings</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#stack">Technology</a></li><li><a href="#implementation">Implementation</a></li><li><a href="#challenges">Challenges</a></li></ul></div>
   </nav>
 
     <section class="case-sec" id="overview" aria-labelledby="ov-title">
@@ -151,6 +151,34 @@
           <li><span class="spec__no">13</span><span class="spec__name">Apna AI assistant <span class="chip chip--wip">Built · not switched on</span></span><span class="spec__body">Answers in 8 languages, including Maithili and Bhojpuri, using 7 typed tools that query ApnaGo’s own database so it cannot invent routes or fares. It needs an API key that is not set, so the app says “Not set up yet”.</span></li>
           <li><span class="spec__no">14</span><span class="spec__name">Google sign-in <span class="chip chip--none">Coded · not configured</span></span><span class="spec__body">The sign-in flow and server-side token check exist, but no Google client ID is set, so the server refuses it for now.</span></li>
         </ol>
+      </div>
+    </section>
+
+    <section class="case-sec" id="recordings" aria-labelledby="rec-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="rec-title">Screen recordings</h2>
+          <p>The real passenger app (Expo web build) on a demo account and demo data. The OTP is in the app&rsquo;s labelled demo mode, and the rental form is filled in but not sent.</p>
+        </div>
+        <div class="reels">
+          <figure class="reel">
+            <div class="device device--phone"><video data-autoplay muted loop playsinline preload="none" loading="lazy" width="600" height="1298" poster="../assets/cinema/apnago-signin-poster.webp" aria-label="Screen recording: onboarding, phone number, demo OTP auto-fill and the home screen."><source src="../assets/cinema/apnago-signin.webm" type="video/webm"><source src="../assets/cinema/apnago-signin.mp4" type="video/mp4"></video></div>
+            <figcaption><b>Sign in</b>Phone number and a six-digit code in demo OTP mode.</figcaption>
+          </figure>
+          <figure class="reel">
+            <div class="device device--phone"><video data-autoplay muted loop playsinline preload="none" loading="lazy" width="600" height="1298" poster="../assets/cinema/apnago-explore-poster.webp" aria-label="Screen recording: the home screen, the City Bus search and the ApnaGo Bus tab."><source src="../assets/cinema/apnago-explore.webm" type="video/webm"><source src="../assets/cinema/apnago-explore.mp4" type="video/mp4"></video></div>
+            <figcaption><b>Find a bus</b>Home, City Bus search and the ApnaGo Bus tab.</figcaption>
+          </figure>
+          <figure class="reel">
+            <div class="device device--phone"><video data-autoplay muted loop playsinline preload="none" loading="lazy" width="600" height="1298" poster="../assets/cinema/apnago-rental-poster.webp" aria-label="Screen recording: the bookings tab, the demo bus fleet and the rental request form being filled in."><source src="../assets/cinema/apnago-rental.webm" type="video/webm"><source src="../assets/cinema/apnago-rental.mp4" type="video/mp4"></video></div>
+            <figcaption><b>Bus rental</b>Demo fleet and the request form, not submitted.</figcaption>
+          </figure>
+          <figure class="reel">
+            <div class="device device--phone"><video data-autoplay muted loop playsinline preload="none" loading="lazy" width="600" height="1298" poster="../assets/cinema/apnago-account-poster.webp" aria-label="Screen recording: the account screen, the profile card with its QR code and the wallet in test mode."><source src="../assets/cinema/apnago-account.webm" type="video/webm"><source src="../assets/cinema/apnago-account.mp4" type="video/mp4"></video></div>
+            <figcaption><b>ID and wallet</b>Profile card with its signed QR, wallet in test mode.</figcaption>
+          </figure>
+        </div>
+        <p class="reels__ctl js-only"><button type="button" class="btn btn--line" data-reels-pause>Pause videos</button></p>
       </div>
     </section>
 

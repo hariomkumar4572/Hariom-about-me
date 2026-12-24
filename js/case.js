@@ -152,3 +152,43 @@ if (box && triggers.length && typeof box.showModal === 'function') {
     });
   }
 }
+
+/* ---------- screen recordings and the synthetic echo: play while on screen ---------- */
+{
+  const videos = $$('video[data-autoplay]');
+  const pauseBtn = $('[data-reels-pause]');
+  let userPaused = reducedMotion;
+  if (reducedMotion) videos.forEach((v) => { v.controls = true; });
+  if (pauseBtn && reducedMotion) pauseBtn.hidden = true;
+  const onScreen = new Set();
+  const sync = () => videos.forEach((v) => {
+    if (!userPaused && onScreen.has(v)) { v.preload = 'auto'; v.play().catch(() => { /* the poster stays */ }); } else v.pause();
+  });
+  if (videos.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); }
+      sync();
+    }, { threshold: 0.25 });
+    videos.forEach((v) => io.observe(v));
+  }
+  pauseBtn?.addEventListener('click', () => {
+    userPaused = !userPaused;
+    pauseBtn.textContent = userPaused ? 'Play videos' : 'Pause videos';
+    sync();
+  });
+
+  // Grad-CAM frame by frame: steps through the frames while visible (stays on frame 0 with reduced motion)
+  const flip = $('[data-echo-flip]');
+  if (flip && !reducedMotion) {
+    const frames = flip.dataset.frames.split(',');
+    const label = $('[data-echo-flip-label]');
+    let f = 0, visible = false;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(flip);
+    setInterval(() => {
+      if (!visible || document.hidden) return;
+      f = (f + 1) % frames.length;
+      flip.style.setProperty('--f', f);
+      if (label) label.textContent = frames[f];
+    }, 700);
+  }
+}

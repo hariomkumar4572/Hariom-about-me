@@ -250,7 +250,7 @@ function makeEditor(w, h) {
 /* =====================================================================
    createDeskScene
    ===================================================================== */
-export function createDeskScene({ container, stage, label, reducedMotion, lite, onAction, onLamp }) {
+export function createDeskScene({ container, stage, label, reducedMotion, lite, cinematic = false, onAction, onLamp }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -574,6 +574,28 @@ export function createDeskScene({ container, stage, label, reducedMotion, lite, 
   }
   applyLamp(1);
 
+  /* ----- dust drifting through the lamp light: a little depth for the cinematic hero ----- */
+  const DUST = lite ? 90 : 220;
+  const dustPos = new Float32Array(DUST * 3), dustSeed = new Float32Array(DUST);
+  {
+    const rd = rand(4242);
+    for (let i = 0; i < DUST; i++) {
+      dustPos[i * 3] = 0.05 + rd() * 1.1;
+      dustPos[i * 3 + 1] = DESK_Y + 0.04 + rd() * 0.8;
+      dustPos[i * 3 + 2] = -0.45 + rd() * 1.0;
+      dustSeed[i] = rd() * Math.PI * 2;
+    }
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+  const dustMat = new THREE.PointsMaterial({
+    map: glowTexture(), color: '#FFD9A0', size: 0.016, sizeAttenuation: true,
+    transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  const dust = new THREE.Points(dustGeo, dustMat);
+  dust.visible = !reducedMotion;
+  scene.add(dust);
+
   /* ----- interaction ----- */
   const interactive = [monitor, notebook, token, windowGroup, lamp];
   const raycaster = new THREE.Raycaster();
@@ -677,14 +699,26 @@ export function createDeskScene({ container, stage, label, reducedMotion, lite, 
   }
   if (!reducedMotion) window.addEventListener('pointermove', onPointer, { passive: true });
 
+  const wideHero = matchMedia('(min-width: 900px)');
   function resize() {
     const w = container.clientWidth, h = container.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    // pull back on narrow stages so the whole desk stays in frame
-    const push = Math.max(0, 1.33 - camera.aspect) * 1.5;
-    camBase.set(0.06, 1.44 + push * 0.15, 2.2 + push);
+    const aspect = w / h;
+    if (cinematic && wideHero.matches && aspect > 1.15) {
+      // Full-screen hero: widen the frustum and render only its left part,
+      // so the desk sits right of centre, beside the text.
+      const shift = Math.round(w * Math.min(0.24, (aspect - 1.1) * 0.38));
+      camera.aspect = (w + 2 * shift) / h;
+      camera.setViewOffset(w + 2 * shift, h, 0, 0, w, h);
+      camBase.set(0.06, 1.5, 2.85);
+    } else {
+      camera.clearViewOffset();
+      camera.aspect = aspect;
+      // pull back on narrow stages so the whole desk stays in frame
+      const push = Math.max(0, 1.33 - aspect) * 1.5;
+      camBase.set(0.06, 1.44 + push * 0.15, 2.2 + push);
+    }
     camera.updateProjectionMatrix();
     invalidate();
   }
@@ -693,6 +727,10 @@ export function createDeskScene({ container, stage, label, reducedMotion, lite, 
   /* ----- loop: renders only while the stage is on screen and the tab is visible ----- */
   let typed = reducedMotion ? CODE_LEN : 0, lastDrawn = -1, cursor = true, cursorT = 0;
   let visible = true, running = false, last = 0, dirty = true;
+  // establishing shot (camera glides in once) and scroll push-in toward the window
+  let dolly = reducedMotion || !cinematic ? 1 : 0, dollyOn = false, dollyT0 = 0, scrollP = 0;
+  const DOLLY_FROM = new THREE.Vector3(-0.34, 0.3, 1.3);
+  const lookNow = new THREE.Vector3();
   function invalidate() { dirty = true; if (!running) start(); }
 
   function update(dt, now) {
@@ -705,7 +743,16 @@ export function createDeskScene({ container, stage, label, reducedMotion, lite, 
       if (Math.abs(pointer.x - eased.x) > 0.001 || Math.abs(pointer.y - eased.y) > 0.001) moving = true;
       shimmerTex.offset.x = (shimmerTex.offset.x + dt * 0.006) % 1;
       shimmer.material.opacity = 0.65 + Math.sin(now * 0.0012) * 0.15;
-      moving = true; // river and steam keep moving gently
+      moving = true; // river, steam and dust keep moving gently
+      const pos = dustGeo.attributes.position.array;
+      for (let i = 0; i < DUST; i++) {
+        let y = pos[i * 3 + 1] + dt * (0.008 + (i % 5) * 0.002);
+        if (y > DESK_Y + 0.86) y = DESK_Y + 0.04;
+        pos[i * 3 + 1] = y;
+        pos[i * 3] += Math.sin(now * 0.00035 + dustSeed[i]) * dt * 0.01;
+      }
+      dustGeo.attributes.position.needsUpdate = true;
+      dustMat.opacity = 0.12 + 0.5 * lampLevel;
       for (const s of steam) {
         s.userData.t = (s.userData.t + dt * 0.22) % 1;
         const t = s.userData.t;
@@ -714,8 +761,15 @@ export function createDeskScene({ container, stage, label, reducedMotion, lite, 
         s.material.opacity = Math.sin(t * Math.PI) * 0.22 * (0.35 + lampLevel * 0.65);
       }
     }
-    camera.position.set(camBase.x + eased.x * 0.16, camBase.y - eased.y * 0.07, camBase.z);
-    camera.lookAt(look);
+    if (dollyOn && dolly < 1) { dolly = Math.min(1, (now - dollyT0) / 2600); moving = true; }
+    const away = Math.pow(1 - dolly, 3); // ease-out
+    camera.position.set(
+      camBase.x + eased.x * 0.16 + DOLLY_FROM.x * away + scrollP * 0.16,
+      camBase.y - eased.y * 0.07 + DOLLY_FROM.y * away + scrollP * 0.05,
+      camBase.z + DOLLY_FROM.z * away - scrollP * 0.85);
+    lookNow.copy(look);
+    lookNow.x += scrollP * 0.1; lookNow.y += scrollP * 0.14;
+    camera.lookAt(lookNow);
 
     // typing on the monitor
     if (typed < CODE_LEN) { typed = Math.min(CODE_LEN, typed + dt * 42); moving = true; }
@@ -759,6 +813,17 @@ export function createDeskScene({ container, stage, label, reducedMotion, lite, 
 
   return {
     toggleLamp,
+    /** Start the one-off establishing shot (the camera glides in to the desk). */
+    establish() {
+      if (dolly >= 1 || dollyOn) return;
+      dollyOn = true; dollyT0 = performance.now(); invalidate();
+    },
+    /** 0 at the top of the page, 1 once the hero has scrolled away: the camera pushes toward the window. */
+    setScroll(p) {
+      const v = reducedMotion ? 0 : Math.max(0, Math.min(1, p));
+      if (Math.abs(v - scrollP) < 0.002) return;
+      scrollP = v; invalidate();
+    },
     get lampOn() { return lampOn; },
     /** Highlight an object from a keyboard-focused button (null clears). */
     focus(action) {
