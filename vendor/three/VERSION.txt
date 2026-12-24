@@ -1,0 +1,4 @@
+three.js r188 (npm three@0.188.0), MIT licence (see LICENSE).
+three.module.min.js = package/build/three.module.js bundled with its three.core.js import and minified once:
+  npx esbuild@0.25.10 package/build/three.module.js --bundle --minify --format=esm --outfile=three.module.min.js
+No other change. Replace this file to upgrade.

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en-IN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <title>EchoAI · Explainable deep learning for echocardiography · Hariom Kumar Ray</title>
+  <meta name="description" content="EchoAI: an explainable multi-task deep learning framework for echocardiography. U-Net LV segmentation (CAMUS test Dice 0.9406), EF estimation with R(2+1)D-18 in training, Grad-CAM, Integrated Gradients and a FastAPI + React web app.">
+  <meta name="author" content="Er. Hariom Kumar Ray">
+  <link rel="canonical" href="https://er-hariom.netlify.app/projects/echoai.html">
+  <meta name="theme-color" content="#0E2F33">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Er. Hariom Kumar Ray">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://er-hariom.netlify.app/projects/echoai.html">
+  <meta property="og:title" content="EchoAI · Explainable deep learning for echocardiography · Hariom Kumar Ray">
+  <meta property="og:description" content="EchoAI: an explainable multi-task deep learning framework for echocardiography. U-Net LV segmentation (CAMUS test Dice 0.9406), EF estimation with R(2+1)D-18 in training, Grad-CAM, Integrated Gradients and a FastAPI + React web app.">
+  <meta property="og:image" content="https://er-hariom.netlify.app/assets/projects/echoai/og-echoai.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The EchoAI dashboard with CAMUS test metrics, next to the project title.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EchoAI · Explainable deep learning for echocardiography · Hariom Kumar Ray">
+  <meta name="twitter:description" content="EchoAI: an explainable multi-task deep learning framework for echocardiography. U-Net LV segmentation (CAMUS test Dice 0.9406), EF estimation with R(2+1)D-18 in training, Grad-CAM, Integrated Gradients and a FastAPI + React web app.">
+  <meta name="twitter:image" content="https://er-hariom.netlify.app/assets/projects/echoai/og-echoai.jpg">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/case.css">
+  <script type="module" src="../js/case.js"></script>
+  <link rel="preload" as="image" href="../assets/projects/echoai/app-dashboard.webp" fetchpriority="high">
+</head>
+<body class="case">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-lamp"/></svg>
+        <span>Hariom Kumar Ray</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <button class="site-nav__toggle" type="button" popovertarget="site-menu">Menu</button>
+        <ul class="site-nav__list" id="site-menu" popover>
+          <li><a href="../index.html#work">Projects</a></li>
+          <li><a href="echoai.html">EchoAI</a></li>
+          <li><a href="apnago.html">ApnaGo</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#resume">Résumé</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <ol class="crumbs"><li><a href="../index.html">Home</a></li><li><a href="../index.html#work">Projects</a></li><li aria-current="page">EchoAI</li></ol>
+        <div class="case-hero__grid">
+          <div>
+            <p class="case-kicker">AI · Deep learning · Computer vision · Explainable AI</p>
+            <h1 id="case-title">EchoAI</h1>
+            <p class="case-hero__full">An Explainable Multi-Task Deep Learning Framework for Automated Echocardiography Analysis</p>
+            <p class="case-lede">A research pipeline for heart ultrasound. It outlines the left ventricle, analyses echo videos frame by frame, explains its outputs with Grad-CAM and Integrated Gradients, and is learning to estimate ejection fraction. A FastAPI backend and a React dashboard put it all in one app.</p>
+            <dl class="case-meta">
+              <div><dt>Type</dt><dd>College team project, 4 students</dd></div>
+              <div><dt>College</dt><dd>Government Engineering College, Munger</dd></div>
+              <div><dt>Status</dt><dd>Segmentation done · EF in training</dd></div>
+            </dl>
+            <div class="case-actions">
+              <a class="btn btn--primary" href="#metrics">See the results</a>
+              <a class="btn btn--line" href="#app">Screenshots</a>
+            </div>
+          </div>
+          <figure class="case-hero__visual">
+            <div class="device device--browser tilt">
+              <div class="device__bar" aria-hidden="true"><i></i><i></i><i></i><span>EchoAI · Dashboard</span></div>
+              <img src="../assets/projects/echoai/app-dashboard.webp" alt="The EchoAI dashboard: model status cards and the CAMUS test performance panel with Dice 0.941, IoU 0.890, precision 0.935, recall 0.950 and HD95 3.66 mm." width="1600" height="1000" fetchpriority="high">
+            </div>
+            <figcaption>The real dashboard, signed in with a demo account. Only the CAMUS model was installed when this was captured. Screens that show real patient images are left out of this site.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+  <nav class="case-nav" aria-label="On this page">
+    <div class="wrap"><ul><li><a href="#overview">Overview</a></li><li><a href="#modules">Modules</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#segmentation">Segmentation</a></li><li><a href="#explainability">Explainability</a></li><li><a href="#metrics">Metrics</a></li><li><a href="#app">Web app</a></li><li><a href="#stack">Technology</a></li><li><a href="#workflow">Workflow</a></li><li><a href="#challenges">Challenges</a></li></ul></div>
+  </nav>
+
+    <section class="case-sec" id="overview" aria-labelledby="ov-title">
+      <div class="wrap split">
+        <div class="case-sec__head">
+          <h2 id="ov-title">Overview</h2>
+          <p>Two routine heart measurements, the outline of the left ventricle and the ejection fraction, are usually traced by hand. That is slow, and two readers rarely agree exactly.</p>
+        </div>
+        <div class="prose">
+          <p>EchoAI asks whether one reproducible framework can <strong>segment the LV, estimate EF and explain its own outputs</strong>, while keeping training, validation and test data strictly apart and never claiming clinical validity.</p>
+          <p>It uses two public research datasets: <strong>CAMUS</strong> (500 patients, 2- and 4-chamber views) for LV segmentation, and <strong>EchoNet-Dynamic</strong> (10,030 echo videos) for LV segmentation and EF.</p>
+          <p>Everything was trained on a CPU-only laptop. Each finished model was evaluated <strong>once</strong> on its held-out test split, with confidence intervals.</p>
+          <p class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg>Research prototype, not a medical device. Nothing here is a clinical result.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sec case-sec--deep" id="modules" aria-labelledby="mod-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="mod-title">Core modules</h2>
+          <p>Seven parts, each with its own status. Status as of 24 December 2026.</p>
+        </div>
+        <ol class="spec">
+          <li><span class="spec__no">01</span><span class="spec__name">LV segmentation (U-Net) <span class="chip chip--done">Trained and tested</span></span><span class="spec__body">A 2-D U-Net marks the LV cavity in single echo frames (CAMUS) and in the end-diastolic and end-systolic frames of echo videos (EchoNet-Dynamic). One model per dataset.</span></li>
+          <li><span class="spec__no">02</span><span class="spec__name">EF estimation (R(2+1)D-18) <span class="chip chip--wip">In training · test pending</span></span><span class="spec__body">A video network reads 32-frame clips and predicts EF. Training is running on CPU and only validation numbers exist. Until it is exported, the app reports the EF model as unavailable instead of returning a number.</span></li>
+          <li><span class="spec__no">03</span><span class="spec__name">Echo video analysis <span class="chip chip--built">Built</span></span><span class="spec__body">Upload a video, scrub to any frame and segment it, or run cardiac-phase analysis: LV area for every frame, using the segmentation model.</span></li>
+          <li><span class="spec__no">04</span><span class="spec__name">Grad-CAM <span class="chip chip--built">Built for the LV models</span></span><span class="spec__body">2-D Grad-CAM for the U-Net (and a spatiotemporal version for R(2+1)D-18) shows which regions drove a prediction.</span></li>
+          <li><span class="spec__no">05</span><span class="spec__name">Integrated Gradients <span class="chip chip--built">Built for the LV models</span></span><span class="spec__body">Captum-based, with a zero baseline and 32 steps by default. The convergence error is reported with every map.</span></li>
+          <li><span class="spec__no">06</span><span class="spec__name">Interactive web app <span class="chip chip--built">Built and tested locally</span></span><span class="spec__body">FastAPI backend and React dashboard: accounts, uploads, background jobs, overlays, heat maps, history, analytics and PDF reports. Runs locally; there is no public demo.</span></li>
+          <li><span class="spec__no">07</span><span class="spec__name">Model evaluation and visualisation <span class="chip chip--done">Done for the LV models</span></span><span class="spec__body">Dice, IoU, precision, recall and HD95 with patient-level bootstrap confidence intervals (2,000 resamples), plus breakdowns by cardiac phase, view and image quality.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-sec" id="architecture" aria-labelledby="arch-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="arch-title">AI architecture</h2>
+          <p>From an uploaded study to an explained result. The dashed box is the part that is still training.</p>
+        </div>
+        <div class="arch">
+          <div class="arch__lane"><p class="arch__name">Input</p><div class="arch__nodes">
+            <div class="arch__node"><b>Echo image or video</b><span>.nii, .mhd, PNG, JPEG or video</span></div>
+            <div class="arch__node"><b>Validation</b><span>Type and size limits</span></div>
+            <div class="arch__node"><b>Preprocessing</b><span>OpenCV resize, normalise</span></div>
+          </div></div>
+          <div class="arch__lane"><p class="arch__name">Models</p><div class="arch__nodes">
+            <div class="arch__node arch__node--key"><b>U-Net</b><span>LV mask per frame · 7.76 M params</span></div>
+            <div class="arch__node"><b>LV area per frame</b><span>Cardiac-phase curve</span></div>
+            <div class="arch__node arch__node--wip"><b>R(2+1)D-18</b><span>EF from 32-frame clips · 31.3 M</span></div>
+          </div></div>
+          <div class="arch__lane"><p class="arch__name">Explain</p><div class="arch__nodes">
+            <div class="arch__node"><b>Grad-CAM</b><span>Target-layer gradients</span></div>
+            <div class="arch__node"><b>Integrated Gradients</b><span>Captum, 32 steps</span></div>
+            <div class="arch__node"><b>Sanity check</b><span>Weight randomisation</span></div>
+          </div></div>
+          <div class="arch__lane"><p class="arch__name">Serve</p><div class="arch__nodes">
+            <div class="arch__node"><b>FastAPI</b><span>JWT, job queue, audit log</span></div>
+            <div class="arch__node"><b>SQLite</b><span>SQLAlchemy + Alembic</span></div>
+            <div class="arch__node arch__node--key"><b>React dashboard</b><span>Overlays, history, PDF</span></div>
+          </div></div>
+        </div>
+        <p class="arch__note">The backend loads only exported models that come with provenance and metrics files. Synthetic demo models are labelled as such and off by default.</p>
+
+        <div class="grid-2" style="margin-top: clamp(2.5rem, 5vw, 4rem)">
+          <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/echoai/fig-unet.webp" data-full="../assets/projects/echoai/fig-unet.webp" data-cap="U-Net for LV segmentation. 4 encoder levels, skip connections, 7.76 M parameters. Diagram from the project report."><img src="../assets/projects/echoai/fig-unet.webp" alt="U-Net diagram: four encoder levels with skip connections to four decoder levels, a 512-channel bottleneck and a 1x1 convolution head." width="1400" height="979" loading="lazy"></a></div>
+            <figcaption><b>U-Net for LV segmentation.</b> 4 encoder levels, skip connections, 7.76 M parameters. Diagram from the project report.</figcaption>
+          </figure>
+          <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/echoai/fig-r2plus1d.webp" data-full="../assets/projects/echoai/fig-r2plus1d.webp" data-cap="R(2+1)D-18 for EF. Kinetics-400 start; stem and first two layers frozen for CPU training. Diagram from the project report."><img src="../assets/projects/echoai/fig-r2plus1d.webp" alt="R(2+1)D-18 diagram: input clip 3x32x112x112, stem, four residual layers, global average pool and a linear layer that outputs EF." width="1400" height="769" loading="lazy"></a></div>
+            <figcaption><b>R(2+1)D-18 for EF.</b> Kinetics-400 start; stem and first two layers frozen for CPU training. Diagram from the project report.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sec case-sec--deep" id="segmentation" aria-labelledby="seg-title">
+      <div class="wrap split">
+        <div>
+          <div class="case-sec__head">
+            <h2 id="seg-title">LV segmentation</h2>
+            <p>The U-Net labels every pixel as LV cavity or background. CAMUS frames are letterboxed to 256×256 and z-scored; EchoNet frames are 112×112.</p>
+          </div>
+          <div class="prose">
+            <p>Training used cross-entropy plus soft Dice loss, light augmentation (±10° rotation, 0.9–1.1 scale, 5% shift, brightness and contrast) and early stopping on validation Dice. The best CAMUS model came from epoch 38.</p>
+            <p>The picture on the right is a <strong>drawn illustration</strong> of what the app shows. Real scans stay out of this site because both datasets forbid sharing patient images.</p>
+          </div>
+        </div>
+        <figure class="scan" aria-labelledby="scan-cap">
+          <div class="scan__screen">
+            <p class="scan__hud scan__hud--tl" aria-hidden="true">EchoAI · <span data-scan-mode-label>LV mask</span></p>
+            <p class="scan__hud scan__hud--tr" aria-hidden="true">Apical 4-chamber</p>
+            <svg class="scan__svg" viewBox="0 0 400 320" role="img" aria-labelledby="scan-svg-title">
+                    <title id="scan-svg-title">Drawn illustration of a heart ultrasound with the left ventricle outlined. Not patient data.</title>
+                    <defs>
+                      <clipPath id="fan-clip"><path d="M200 18 L39.3 209.5 A250 250 0 0 0 360.7 209.5 Z"/></clipPath>
+                      <filter id="speckle" x="0" y="0" width="100%" height="100%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/>
+                        <feColorMatrix type="saturate" values="0"/>
+                        <feComponentTransfer><feFuncA type="table" tableValues="0 0.55"/></feComponentTransfer>
+                      </filter>
+                      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+                      <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+                      <radialGradient id="depth" cx="50%" cy="6%" r="95%">
+                        <stop offset="0" stop-color="#1B2B2C"/><stop offset=".7" stop-color="#0B1516"/><stop offset="1" stop-color="#050A0B"/>
+                      </radialGradient>
+                      <radialGradient id="cam" cx="50%" cy="50%" r="50%">
+                        <stop offset="0" stop-color="#F6C9A0" stop-opacity=".95"/>
+                        <stop offset=".35" stop-color="#E38D73" stop-opacity=".8"/>
+                        <stop offset=".7" stop-color="#B5523B" stop-opacity=".45"/>
+                        <stop offset="1" stop-color="#4A2B45" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+
+                    <g clip-path="url(#fan-clip)">
+                      <rect width="400" height="320" fill="url(#depth)"/>
+                      <rect width="400" height="320" filter="url(#speckle)" opacity=".75"/>
+                      <!-- bright heart walls behind the dark blood pools -->
+                      <g filter="url(#soft)" fill="none" stroke="#C9D6D1" stroke-opacity=".5">
+                        <ellipse cx="236" cy="118" rx="38" ry="72" transform="rotate(-10 236 118)" stroke-width="14"/>
+                        <ellipse cx="166" cy="126" rx="31" ry="60" transform="rotate(12 166 126)" stroke-width="10"/>
+                        <ellipse cx="230" cy="214" rx="34" ry="27" stroke-width="8"/>
+                        <ellipse cx="170" cy="212" rx="30" ry="25" stroke-width="8"/>
+                      </g>
+                      <g fill="#030707" filter="url(#soft)">
+                        <ellipse cx="166" cy="126" rx="22" ry="50" transform="rotate(12 166 126)"/>
+                        <ellipse cx="230" cy="214" rx="27" ry="21"/>
+                        <ellipse cx="170" cy="212" rx="24" ry="19"/>
+                      </g>
+
+                      <!-- left ventricle: it beats, and every overlay beats with it -->
+                      <g class="scan__lv">
+                        <ellipse class="scan__cavity" cx="236" cy="118" rx="29" ry="62" transform="rotate(-10 236 118)" fill="#030707" filter="url(#soft)"/>
+                        <g class="scan__layer scan__layer--mask">
+                          <ellipse cx="236" cy="118" rx="29" ry="62" transform="rotate(-10 236 118)" fill="#DCE7E3" fill-opacity=".2"/>
+                          <ellipse class="scan__contour" cx="236" cy="118" rx="29" ry="62" transform="rotate(-10 236 118)" fill="none" stroke="#DCE7E3" stroke-width="2.2" pathLength="1"/>
+                        </g>
+                        <g class="scan__layer scan__layer--cam" filter="url(#softer)">
+                          <ellipse cx="240" cy="98" rx="40" ry="52" fill="url(#cam)"/>
+                          <ellipse cx="226" cy="176" rx="30" ry="20" fill="url(#cam)" opacity=".7"/>
+                        </g>
+                        <g class="scan__layer scan__layer--ig" data-ig></g>
+                      </g>
+                    </g>
+                    <path d="M200 18 L39.3 209.5 A250 250 0 0 0 360.7 209.5 Z" fill="none" stroke="#2A5459" stroke-width="1.2"/>
+
+                    <!-- LV area per frame, the video analysis view -->
+                    <g class="scan__trace" aria-hidden="true">
+                      <text x="40" y="280" class="scan__tiny">LV area per frame</text>
+                      <path d="M40.0 286.0 L44.4 286.7 L48.9 288.7 L53.3 291.7 L57.8 295.3 L62.2 298.9 L66.7 302.2 L71.1 304.7 L75.6 305.9 L80.0 305.6 L84.4 303.4 L88.9 299.7 L93.3 295.5 L97.8 292.1 L102.2 290.2 L106.7 289.8 L111.1 289.6 L115.6 289.4 L120.0 289.4 L124.4 289.6 L128.9 289.9 L133.3 289.7 L137.8 288.3 L142.2 286.7 L146.7 286.0 L151.1 286.7 L155.6 288.7 L160.0 291.7 L164.4 295.3 L168.9 298.9 L173.3 302.2 L177.8 304.7 L182.2 305.9 L186.7 305.6 L191.1 303.4 L195.6 299.7 L200.0 295.5 L204.4 292.1 L208.9 290.2 L213.3 289.8 L217.8 289.6 L222.2 289.4 L226.7 289.4 L231.1 289.6 L235.6 289.9 L240.0 289.7 L244.4 288.3 L248.9 286.7 L253.3 286.0 L257.8 286.7 L262.2 288.7 L266.7 291.7 L271.1 295.3 L275.6 298.9 L280.0 302.2 L284.4 304.7 L288.9 305.9 L293.3 305.6 L297.8 303.4 L302.2 299.7 L306.7 295.5 L311.1 292.1 L315.6 290.2 L320.0 289.8 L324.4 289.6 L328.9 289.4 L333.3 289.4 L337.8 289.6 L342.2 289.9 L346.7 289.7 L351.1 288.3 L355.6 286.7 L360.0 286.0" fill="none" stroke="#DCE7E3" stroke-opacity=".85" stroke-width="1.6" stroke-linejoin="round"/>
+                      <line class="scan__playhead" x1="40" y1="282" x2="40" y2="310" stroke="#E38D73" stroke-width="1.6"/>
+                    </g>
+                  </svg>
+            <p class="scan__hud scan__hud--bl" aria-hidden="true">Illustration · not patient data</p>
+          </div>
+          <div class="scan__modes js-only" role="group" aria-label="Overlay">
+            <button type="button" class="scan__mode" data-mode="mask" aria-pressed="true">LV mask</button>
+            <button type="button" class="scan__mode" data-mode="cam" aria-pressed="false">Grad-CAM</button>
+            <button type="button" class="scan__mode" data-mode="ig" aria-pressed="false">Integrated Gradients</button>
+          </div>
+          <figcaption id="scan-cap" class="scan__cap" aria-live="polite">LV mask: the U-Net marks the cavity of the left ventricle in every frame.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap" style="margin-top: clamp(2.5rem, 5vw, 4rem)">
+        <div class="grid-2">
+          <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/echoai/fig-chart-val-dice.webp" data-full="../assets/projects/echoai/fig-chart-val-dice.webp" data-cap="Learning curve. CAMUS validation Dice and IoU per epoch; the chosen model is marked."><img src="../assets/projects/echoai/fig-chart-val-dice.webp" alt="Line chart of CAMUS validation Dice and IoU over about 55 epochs, rising quickly and levelling near 0.94 Dice and 0.89 IoU; the best epoch is marked at 38." width="1400" height="667" loading="lazy"></a></div>
+            <figcaption><b>Learning curve.</b> CAMUS validation Dice and IoU per epoch; the chosen model is marked.</figcaption>
+          </figure>
+          <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/echoai/syn-area-curves.webp" data-full="../assets/projects/echoai/syn-area-curves.webp" data-cap="Synthetic dataVideo analysis. LV area per frame with end-diastole and end-systole detected, shown on the project&rsquo;s synthetic test videos."><img src="../assets/projects/echoai/syn-area-curves.webp" alt="Two synthetic LV-area curves over 40 frames with detected end-diastole and end-systole frames marked." width="990" height="506" loading="lazy"></a></div>
+            <figcaption><span class="tag-syn">Synthetic data</span><b>Video analysis.</b> LV area per frame with end-diastole and end-systole detected, shown on the project&rsquo;s synthetic test videos.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sec" id="explainability" aria-labelledby="xai-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="xai-title">Explainability</h2>
+          <p>Every heat map in the app carries the same caption: it shows model sensitivity, not clinical reasoning.</p>
+        </div>
+        <div class="split split--even">
+          <div class="prose">
+            <h3>Grad-CAM</h3>
+            <p>Hooks a target layer, takes the gradient of the predicted LV region (or the EF output), weights the feature maps and upsamples the result into a heat map over the input.</p>
+            <h3>Integrated Gradients</h3>
+            <p>Walks from a blank baseline to the real image in 32 steps with Captum and adds up the gradients, so each pixel gets a score for how much it moved the prediction. The convergence error is reported.</p>
+            <h3>Sanity check</h3>
+            <p>Cascading model-parameter randomisation: if the maps do not change when the trained weights are scrambled, the explanation is not trusted.</p>
+          </div>
+          <div class="grid-2" style="grid-template-columns: 1fr">
+            <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/echoai/fig-gradcam-flow.webp" data-full="../assets/projects/echoai/fig-gradcam-flow.webp" data-cap="Grad-CAM pipeline as implemented."><img src="../assets/projects/echoai/fig-gradcam-flow.webp" alt="Flow chart of the Grad-CAM steps: forward pass with a hook, target score, backward pass, channel weights, ReLU map, upsampling and colour overlay." width="1400" height="469" loading="lazy"></a></div>
+            <figcaption><b>Grad-CAM pipeline</b> as implemented.</figcaption>
+          </figure>
+            <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/echoai/fig-ig-flow.webp" data-full="../assets/projects/echoai/fig-ig-flow.webp" data-cap="Integrated Gradients pipeline as implemented."><img src="../assets/projects/echoai/fig-ig-flow.webp" alt="Flow chart of the Integrated Gradients steps: baseline, interpolation points, gradients, Riemann sum, attribution per pixel and convergence delta." width="1400" height="456" loading="lazy"></a></div>
+            <figcaption><b>Integrated Gradients pipeline</b> as implemented.</figcaption>
+          </figure>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top: clamp(2.5rem, 5vw, 4rem)">
+          <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/echoai/syn-xai-strip.webp" data-full="../assets/projects/echoai/syn-xai-strip.webp" data-cap="Synthetic dataExplanation check. Input, prediction, reference, Grad-CAM and Integrated Gradients on a synthetic test image, used to test the code before real data."><img src="../assets/projects/echoai/syn-xai-strip.webp" alt="Five panels on a synthetic shape: input image, predicted mask, reference mask, a Grad-CAM heat map and an Integrated Gradients attribution map." width="1135" height="250" loading="lazy"></a></div>
+            <figcaption><span class="tag-syn">Synthetic data</span><b>Explanation check.</b> Input, prediction, reference, Grad-CAM and Integrated Gradients on a synthetic test image, used to test the code before real data.</figcaption>
+          </figure>
+          <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/echoai/syn-sanity.webp" data-full="../assets/projects/echoai/syn-sanity.webp" data-cap="Synthetic dataSanity check. As layers are randomised, the maps stop matching, which shows they depend on the trained weights."><img src="../assets/projects/echoai/syn-sanity.webp" alt="Sanity-check figure: a chart of similarity as layers are randomised, and heat maps that lose their structure as weights are scrambled." width="1400" height="319" loading="lazy"></a></div>
+            <figcaption><span class="tag-syn">Synthetic data</span><b>Sanity check.</b> As layers are randomised, the maps stop matching, which shows they depend on the trained weights.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sec case-sec--plum" id="metrics" aria-labelledby="met-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="met-title">Performance</h2>
+          <p>CAMUS LV segmentation, held-out test split, evaluated once.</p>
+        </div>
+        <dl class="readout">
+          <div class="readout__item">
+            <svg class="gauge" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="gauge__track"/><circle cx="22" cy="22" r="18" class="gauge__fill" pathLength="1" style="--v: .9406"/></svg>
+            <dt>Dice score <span>95% CI 0.934–0.947</span></dt><dd>0.9406</dd>
+          </div>
+          <div class="readout__item">
+            <svg class="gauge" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="gauge__track"/><circle cx="22" cy="22" r="18" class="gauge__fill" pathLength="1" style="--v: .8899"/></svg>
+            <dt>IoU</dt><dd>0.8899</dd>
+          </div>
+          <div class="readout__item">
+            <svg class="gauge" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 30h32M6 25v10M14 28v4M22 28v4M30 28v4M38 25v10" class="gauge__track"/><path d="M6 30h5" class="gauge__mark"/><circle cx="11" cy="30" r="3.2" class="gauge__dot"/></svg>
+            <dt>HD95 <span>lower is better</span></dt><dd>3.66 <small>mm</small></dd>
+          </div>
+          <div class="readout__item">
+            <svg class="gauge" viewBox="0 0 44 44" aria-hidden="true"><g class="gauge__grid"><rect x="7" y="9" width="8" height="8" rx="2"/><rect x="18" y="9" width="8" height="8" rx="2"/><rect x="29" y="9" width="8" height="8" rx="2"/><rect x="7" y="20" width="8" height="8" rx="2"/><rect x="18" y="20" width="8" height="8" rx="2"/><rect x="29" y="20" width="8" height="8" rx="2"/><rect x="7" y="31" width="8" height="5" rx="2"/><rect x="18" y="31" width="8" height="5" rx="2"/></g></svg>
+            <dt>Test images <span>from 50 patients</span></dt><dd>200</dd>
+          </div>
+        </dl>
+        <p class="readout-foot">HD95 uses the CAMUS pixel spacing, which is not fully confirmed (0.300 or 0.308 mm per pixel), so distances carry that uncertainty. The EchoNet-Dynamic LV model was also tested once (1,276 videos, 2,552 frames). <strong>EF has no test result yet</strong>: its model is still training, and its test run happens once, after training ends.</p>
+        <div class="grid-2" style="margin-top: clamp(2.5rem, 5vw, 3.5rem)">
+          <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/echoai/fig-chart-test.webp" data-full="../assets/projects/echoai/fig-chart-test.webp" data-cap="Test comparison. Mean per-image scores with 95% confidence intervals, CAMUS (200 images) and EchoNet (2,552 frames)."><img src="../assets/projects/echoai/fig-chart-test.webp" alt="Bar chart comparing CAMUS and EchoNet LV U-Net test scores for Dice, IoU, precision and recall with 95% confidence intervals." width="1400" height="663" loading="lazy"></a></div>
+            <figcaption><b>Test comparison.</b> Mean per-image scores with 95% confidence intervals, CAMUS (200 images) and EchoNet (2,552 frames).</figcaption>
+          </figure>
+          <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/echoai/fig-chart-breakdown.webp" data-full="../assets/projects/echoai/fig-chart-breakdown.webp" data-cap="Where it does well and less well. CAMUS test Dice by cardiac phase, view and image quality."><img src="../assets/projects/echoai/fig-chart-breakdown.webp" alt="Bar chart of CAMUS test Dice by cardiac phase, view and image quality, all between about 0.90 and 0.95." width="1400" height="605" loading="lazy"></a></div>
+            <figcaption><b>Where it does well and less well.</b> CAMUS test Dice by cardiac phase, view and image quality.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sec" id="app" aria-labelledby="app-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="app-title">The web application</h2>
+          <p>Real screenshots of the React dashboard. Select one to enlarge it.</p>
+        </div>
+        <ul class="gallery">
+          <li><a class="shot" href="../assets/projects/echoai/app-login.webp" data-full="../assets/projects/echoai/app-login.webp" data-cap="Sign in. No public sign-up; accounts are created by an admin.">
+              <span class="shot__img"><img src="../assets/projects/echoai/app-login-sm.webp" alt="EchoAI sign-in page with a blue panel describing explainable AI for echocardiography research." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Sign in</b>No public sign-up; accounts are created by an admin.</span>
+            </a></li>
+          <li><a class="shot" href="../assets/projects/echoai/app-dashboard.webp" data-full="../assets/projects/echoai/app-dashboard.webp" data-cap="Dashboard. Model status and CAMUS test performance (only the CAMUS model was installed in this capture).">
+              <span class="shot__img"><img src="../assets/projects/echoai/app-dashboard-sm.webp" alt="EchoAI dashboard with model status cards and test performance bars." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Dashboard</b>Model status and CAMUS test performance (only the CAMUS model was installed in this capture).</span>
+            </a></li>
+          <li><a class="shot" href="../assets/projects/echoai/app-new-analysis.webp" data-full="../assets/projects/echoai/app-new-analysis.webp" data-cap="New analysis. Pick an analysis type and upload de-identified files.">
+              <span class="shot__img"><img src="../assets/projects/echoai/app-new-analysis-sm.webp" alt="New analysis page with four analysis types and a file drop zone." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>New analysis</b>Pick an analysis type and upload de-identified files.</span>
+            </a></li>
+          <li><a class="shot" href="../assets/projects/echoai/app-lv-workspace.webp" data-full="../assets/projects/echoai/app-lv-workspace.webp" data-cap="LV segmentation. Choose a model and a study, then run the job.">
+              <span class="shot__img"><img src="../assets/projects/echoai/app-lv-workspace-sm.webp" alt="LV segmentation workspace with model choice, study picker and job status." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>LV segmentation</b>Choose a model and a study, then run the job.</span>
+            </a></li>
+          <li><a class="shot" href="../assets/projects/echoai/app-xai-page.webp" data-full="../assets/projects/echoai/app-xai-page.webp" data-cap="Explainable AI. Grad-CAM or Integrated Gradients, with reading notes.">
+              <span class="shot__img"><img src="../assets/projects/echoai/app-xai-page-sm.webp" alt="Explainable AI page with method choice and a note on how to read heat maps." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Explainable AI</b>Grad-CAM or Integrated Gradients, with reading notes.</span>
+            </a></li>
+          <li><a class="shot" href="../assets/projects/echoai/app-ef-page.webp" data-full="../assets/projects/echoai/app-ef-page.webp" data-cap="EF analysis. Honestly reports the EF model as unavailable for now.">
+              <span class="shot__img"><img src="../assets/projects/echoai/app-ef-page-sm.webp" alt="EF analysis page showing the EF model as unavailable." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>EF analysis</b>Honestly reports the EF model as unavailable for now.</span>
+            </a></li>
+          <li><a class="shot" href="../assets/projects/echoai/app-analytics.webp" data-full="../assets/projects/echoai/app-analytics.webp" data-cap="Analytics. Exported evaluation results and your own analyses.">
+              <span class="shot__img"><img src="../assets/projects/echoai/app-analytics-sm.webp" alt="Analytics page with test performance and breakdowns by phase, view and image quality." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Analytics</b>Exported evaluation results and your own analyses.</span>
+            </a></li>
+          <li><a class="shot" href="../assets/projects/echoai/app-model-center.webp" data-full="../assets/projects/echoai/app-model-center.webp" data-cap="Model center. Every model with its data, split and evaluation status.">
+              <span class="shot__img"><img src="../assets/projects/echoai/app-model-center-sm.webp" alt="Model center listing the CAMUS, EchoNet LV and EchoNet EF models with their status." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Model center</b>Every model with its data, split and evaluation status.</span>
+            </a></li>
+          <li><a class="shot" href="../assets/projects/echoai/app-history.webp" data-full="../assets/projects/echoai/app-history.webp" data-cap="History. Every analysis, filterable by type and status.">
+              <span class="shot__img"><img src="../assets/projects/echoai/app-history-sm.webp" alt="Analysis history table with studies, models and completed statuses." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>History</b>Every analysis, filterable by type and status.</span>
+            </a></li>
+          <li><a class="shot" href="../assets/projects/echoai/app-jobs.webp" data-full="../assets/projects/echoai/app-jobs.webp" data-cap="Jobs. Background inference queue with time limits.">
+              <span class="shot__img"><img src="../assets/projects/echoai/app-jobs-sm.webp" alt="Jobs table with queued, running and completed background jobs." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Jobs</b>Background inference queue with time limits.</span>
+            </a></li>
+          <li><a class="shot" href="../assets/projects/echoai/app-reports.webp" data-full="../assets/projects/echoai/app-reports.webp" data-cap="Reports. PDF reports with a research-use disclaimer.">
+              <span class="shot__img"><img src="../assets/projects/echoai/app-reports-sm.webp" alt="Reports page for creating and downloading PDF reports." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Reports</b>PDF reports with a research-use disclaimer.</span>
+            </a></li>
+          <li><a class="shot" href="../assets/projects/echoai/app-research.webp" data-full="../assets/projects/echoai/app-research.webp" data-cap="Research and methodology. What is done, in progress and planned.">
+              <span class="shot__img"><img src="../assets/projects/echoai/app-research-sm.webp" alt="Research and methodology page listing implemented, in-progress and planned work." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Research and methodology</b>What is done, in progress and planned.</span>
+            </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-sec case-sec--deep" id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="stack-title">Technology</h2>
+        </div>
+        <dl class="stack">
+          <div><dt>Deep learning</dt><dd><ul class="tags"><li>Python 3.12</li><li>PyTorch</li><li>torchvision</li><li>U-Net</li><li>R(2+1)D-18</li></ul></dd></div>
+          <div><dt>Explainable AI</dt><dd><ul class="tags"><li>Grad-CAM</li><li>Integrated Gradients</li><li>Captum</li></ul></dd></div>
+          <div><dt>Data and imaging</dt><dd><ul class="tags"><li>OpenCV</li><li>NumPy</li><li>pandas</li><li>SciPy</li><li>scikit-learn</li><li>nibabel</li><li>SimpleITK</li><li>Matplotlib</li></ul></dd></div>
+          <div><dt>Backend</dt><dd><ul class="tags"><li>FastAPI</li><li>Uvicorn</li><li>SQLAlchemy 2</li><li>Alembic</li><li>SQLite</li><li>PyJWT</li><li>Argon2</li><li>ReportLab</li></ul></dd></div>
+          <div><dt>Frontend</dt><dd><ul class="tags"><li>React 19</li><li>React Router 7</li><li>TypeScript</li><li>Vite</li></ul></dd></div>
+          <div><dt>Datasets</dt><dd><ul class="tags"><li>CAMUS</li><li>EchoNet-Dynamic</li></ul></dd></div>
+        </dl>
+        <h3 style="margin-top: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 1rem">Tests</h3>
+        <ul class="tests">
+          <li><b>326</b><span>backend tests passed (pytest)</span></li>
+          <li><b>535</b><span>AI engine and script tests passed (pytest)</span></li>
+          <li><b>112</b><span>frontend unit tests passed (Vitest)</span></li>
+          <li><b>6 / 6</b><span>browser end-to-end tests (Playwright), 0 accessibility findings</span></li>
+        </ul>
+        <p class="readout-foot">Latest recorded runs, 23 December 2026. One backend test has been failing since 21 December and is listed as an open issue.</p>
+      </div>
+    </section>
+
+    <section class="case-sec" id="workflow" aria-labelledby="wf-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="wf-title">Development workflow</h2>
+          <p>The test split is touched once per model, at the very end.</p>
+        </div>
+        <ol class="steps">
+          <li><b>Audit the data</b><span>Check labels, spacing and splits before any training.</span></li>
+          <li><b>Preprocess</b><span>Statistics from the training split only.</span></li>
+          <li><b>Train on CPU</b><span>In resumable chunks of 1–5 epochs.</span></li>
+          <li><b>Select on validation</b><span>Best epoch kept; early stopping.</span></li>
+          <li><b>Test once</b><span>One gated test run with confidence intervals.</span></li>
+          <li><b>Export and serve</b><span>Model, config, metrics and provenance.</span></li>
+          <li><b>Explain and report</b><span>Heat maps and PDF reports in the app.</span></li>
+        </ol>
+        <div style="margin-top: clamp(2.5rem, 5vw, 3.5rem)">
+          <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/echoai/fig-training.webp" data-full="../assets/projects/echoai/fig-training.webp" data-cap="Training, evaluation and export, from the project report."><img src="../assets/projects/echoai/fig-training.webp" alt="Training pipeline diagram in three stages: prepare, train and select on validation, then freeze, test once and export." width="1400" height="744" loading="lazy"></a></div>
+            <figcaption><b>Training, evaluation and export</b>, from the project report.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sec case-sec--deep" id="challenges" aria-labelledby="ch-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="ch-title">Challenges and how they were handled</h2>
+        </div>
+        <div class="challenges">
+          <article class="challenge"><h3>No GPU</h3><div><p>Every model was trained on a CPU laptop. The EF network uses a reduced protocol: the stem and first two residual stages stay frozen at Kinetics-400 weights, and training runs in chunks that resume from the last checkpoint.</p></div></article>
+          <article class="challenge"><h3>Labels you cannot take on trust</h3><div><p>The datasets were audited before training. Only the CAMUS label for the LV cavity could be verified, so the models segment the cavity only. 92 EchoNet videos with problem tracings were excluded from LV training and validation.</p></div></article>
+          <article class="challenge"><h3>Honest evaluation</h3><div><p>Model selection uses validation data only, and each model meets its test split exactly once. Results come with patient-level bootstrap confidence intervals, and the uncertain CAMUS pixel spacing is stated next to every distance metric.</p></div></article>
+          <article class="challenge"><h3>Explanations that mean something</h3><div><p>Heat maps are easy to over-read. Each map runs a randomisation sanity check, and every overlay in the app and in the PDF report says it shows model sensitivity, not clinical reasoning.</p></div></article>
+          <article class="challenge"><h3>Licensed medical data</h3><div><p>Both datasets are for research only and may not be shared. No data, and no screenshot or overlay of a real scan, goes into the repository or onto this page; synthetic images are used for demos and labelled as such.</p></div></article>
+          <article class="challenge"><h3>A safe web app</h3><div><p>No public sign-up, Argon2id passwords, short-lived JWTs kept out of local storage, per-user data ownership, upload limits, security headers, an audit log, and a bounded job queue with time limits and cancellation.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sec" aria-labelledby="end-title">
+      <div class="wrap">
+        <h2 id="end-title" class="sr-only">Credits and next project</h2>
+        <div class="prose">
+          <p><strong>Team project</strong> of four students at Government Engineering College, Munger, with faculty guidance. The code and app are not public yet, so there is no repository or demo link.</p>
+          <p class="muted">Datasets: CAMUS (Leclerc et al., IEEE TMI 2019) and EchoNet-Dynamic (Ouyang et al., Nature 2020), each used under its own research licence.</p>
+        </div>
+        <a class="case-next" href="apnago.html" style="margin-top: 2.5rem"><span>Next project</span><b>ApnaGo, smart bus app</b></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <p class="site-foot__line">Building with Technology. Thinking Beyond Boundaries.</p>
+      <p>© 2026 Er. Hariom Kumar Ray · Darbhanga and Munger, Bihar</p>
+      <p><a href="../index.html#work">Back to all projects</a></p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" closedby="any" aria-label="Enlarged image">
+    <div class="lightbox__body">
+      <div class="lightbox__top">
+        <span class="lightbox__count" data-lb-count></span>
+        <form method="dialog"><button class="icon-btn" type="submit" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+      </div>
+      <figure class="lightbox__fig"><img alt=""></figure>
+      <div class="lightbox__cap">
+        <p data-lb-cap></p>
+        <div class="lightbox__nav">
+          <button class="icon-btn" type="button" data-lb-prev aria-label="Previous image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button class="icon-btn" type="button" data-lb-next aria-label="Next image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-lamp" viewBox="0 0 32 32"><path d="M9 4h10l5 9H4z" fill="#F2A21B"/><path d="M14 13v12M8 28h12" stroke="#DCE7E3" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="14" cy="15.5" r="2.2" fill="#F2A21B" opacity=".55"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/></symbol>
+  </svg>
+</body>
+</html>

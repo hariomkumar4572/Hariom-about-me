@@ -1,2103 +1,650 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Er.Hariom Kumar Ray | CSE & AI Engineer</title>
+<html lang="en-IN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
-    <!-- SEO & Open Graph Meta Tags -->
-    <meta
-      name="description"
-      content="Personal portfolio and digital profile of Er. Hariom Kumar Ray — Computer Science & Artificial Intelligence Engineer. Building with Technology. Thinking Beyond Boundaries."
-    />
-    <meta
-      name="keywords"
-      content="Er. Hariom Kumar Ray, Hariom Ray, AI Engineer, Machine Learning, Computer Science, GEC Munger, Portfolio, Mushibat Healthcare"
-    />
-    <meta name="author" content="Er. Hariom Kumar Ray" />
-    <meta
-      property="og:title"
-      content="Er. Hariom Kumar Ray | CSE & AI Engineer"
-    />
-    <meta
-      property="og:description"
-      content="Building with Technology. Thinking Beyond Boundaries. Explore the profile, projects, and vision of Er. Hariom Kumar Ray."
-    />
-    <meta property="og:type" content="website" />
+  <title>Er. Hariom Kumar Ray · Practical AI, RAG and machine learning</title>
+  <meta name="description" content="Er. Hariom Kumar Ray is a Computer Science and Engineering (AI) undergraduate at GEC Munger, Bihar, who builds practical AI: RAG chatbots, AI agents and machine learning. Open to AI/ML and Generative AI roles and internships.">
+  <meta name="author" content="Er. Hariom Kumar Ray">
+  <link rel="canonical" href="https://er-hariom.netlify.app/">
+  <meta name="theme-color" content="#0E2F33">
+  <meta name="color-scheme" content="dark">
 
-    <meta property="og:url" content="https://hariomray.me/" />
+  <!-- Share previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Er. Hariom Kumar Ray">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://er-hariom.netlify.app/">
+  <meta property="og:title" content="Er. Hariom Kumar Ray · Practical AI, RAG and machine learning">
+  <meta property="og:description" content="An interactive study desk by the Ganga in Munger. Projects, experience and a résumé notebook from a CSE (AI) undergraduate who builds RAG chatbots, agents and ML.">
+  <meta property="og:image" content="https://er-hariom.netlify.app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hariom Kumar Ray's 3D study desk at dusk beside a window over the Ganga, with the line: I build practical AI.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Er. Hariom Kumar Ray · Practical AI, RAG and machine learning">
+  <meta name="twitter:description" content="RAG chatbots, AI agents and machine learning, from a desk by the Ganga in Munger, Bihar.">
+  <meta name="twitter:image" content="https://er-hariom.netlify.app/assets/og-image.jpg">
 
-    <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-    <meta name="theme-color" content="#070B14" />
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/case.css">
+  <link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high">
 
-    <!-- Google Fonts: Poppins & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+  <script type="module" src="js/main.js"></script>
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/animations.css" />
-  </head>
-  <body>
-    <!-- Background Ambient Glow & Tech Grid -->
-    <div class="bg-ambient" aria-hidden="true">
-      <div class="ambient-orb ambient-orb-1"></div>
-      <div class="ambient-orb ambient-orb-2"></div>
-      <div class="ambient-orb ambient-orb-3"></div>
-      <div class="bg-grid"></div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hariom Kumar Ray",
+    "honorificPrefix": "Er.",
+    "url": "https://er-hariom.netlify.app/",
+    "image": "https://er-hariom.netlify.app/assets/profile.jpg",
+    "email": "mailto:hariom995522@gmail.com",
+    "description": "Computer Science and Engineering (Artificial Intelligence) undergraduate who builds practical AI: RAG chatbots, AI agents and machine learning.",
+    "homeLocation": { "@type": "Place", "name": "Darbhanga, Bihar, India" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Munger", "addressRegion": "Bihar", "addressCountry": "IN" },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Government Engineering College, Munger" },
+    "knowsAbout": ["Generative AI", "Large language models", "Retrieval-augmented generation", "AI agents", "Machine learning", "Natural language processing", "Python", "Gemini API"],
+    "sameAs": [
+      "https://www.linkedin.com/in/hariom-kumar-ray-604155287/",
+      "https://github.com/hariomkumar4572",
+      "https://www.instagram.com/00.hariom_",
+      "https://x.com/hariomr36901853",
+      "https://www.facebook.com/share/1D9sGregto/"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="brand" href="#top">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-lamp"/></svg>
+        <span>Hariom Kumar Ray</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <button class="site-nav__toggle" type="button" popovertarget="site-menu">Menu</button>
+        <ul class="site-nav__list" id="site-menu" popover>
+          <li><a href="#work">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#resume">Résumé</a></li>
+          <li><a href="#game">Token Rush</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn--small btn--line js-only" type="button" data-tour-start>Take the tour</button>
     </div>
-
-    <!-- ==========================================
-       STICKY NAVBAR
-       ========================================== -->
-    <header class="navbar" id="mainNav">
-      <div class="container nav-container">
-        <a
-          href="#hero"
-          class="nav-brand"
-          aria-label="Er. Hariom Kumar Ray Home"
-        >
-          <div class="brand-badge">HR</div>
-          <div class="brand-info">
-            <span class="brand-name">
-              Er. Hariom Kumar Ray
-              <span class="brand-verified" title="Verified Engineer Profile">
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15l-5-5 1.41-1.41L11 14.17l7.59-7.59L20 8l-9 9z"
-                  />
-                </svg>
-              </span>
-            </span>
-            <span class="brand-role">CSE & AI Engineer</span>
-          </div>
-        </a>
-
-        <!-- Desktop Links -->
-        <nav class="nav-links">
-          <a href="#about" class="nav-link">About</a>
-          <a href="#education" class="nav-link">Education</a>
-          <a href="#skills" class="nav-link">Skills</a>
-          <a href="#projects" class="nav-link">Projects</a>
-          <a href="#experience" class="nav-link">Experience</a>
-          <a href="#vision" class="nav-link">Vision</a>
-        </nav>
-
-        <a href="#connect" class="nav-cta">
-          <span>Connect</span>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-
-        <!-- Mobile Hamburger Button -->
-        <button
-          class="hamburger-btn"
-          id="hamburgerBtn"
-          aria-label="Open Navigation Menu"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Mobile Overlay & Drawer -->
-    <div class="mobile-overlay" id="mobileOverlay"></div>
-    <aside class="mobile-nav" id="mobileNav">
-      <div>
-        <div class="mobile-header">
-          <div class="nav-brand">
-            <div class="brand-badge">HR</div>
-            <div class="brand-info">
-              <span class="brand-name">Er. Hariom</span>
-              <span class="brand-role">CSE & AI Engineer</span>
-            </div>
-          </div>
-          <button
-            class="mobile-close-btn"
-            id="closeNavBtn"
-            aria-label="Close Navigation Menu"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-
-        <nav class="mobile-links">
-          <a href="#hero" class="mobile-link">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            </svg>
-            Home
-          </a>
-          <a href="#about" class="mobile-link">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <circle cx="12" cy="7" r="4"></circle>
-              <path d="M5.5 21a8.38 8.38 0 0 1 13 0"></path>
-            </svg>
-            About
-          </a>
-          <a href="#education" class="mobile-link">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-              <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
-            </svg>
-            Education
-          </a>
-          <a href="#skills" class="mobile-link">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
-            Skills
-          </a>
-          <a href="#projects" class="mobile-link">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"
-              ></path>
-            </svg>
-            Projects
-          </a>
-          <a href="#experience" class="mobile-link">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-            </svg>
-            Experience
-          </a>
-          <a href="#vision" class="mobile-link">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <polygon
-                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-              ></polygon>
-            </svg>
-            Vision
-          </a>
-          <a href="#connect" class="mobile-link">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-              ></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-            Let's Connect
-          </a>
-        </nav>
-      </div>
-
-      <div class="mobile-footer">
-        <p class="mobile-footer-tagline">
-          Building with Technology.<br />Thinking Beyond Boundaries.
-        </p>
-        <a
-          href="#connect"
-          class="btn btn-primary"
-          style="width: 100%; justify-content: center"
-          >Get in Touch</a
-        >
-      </div>
-    </aside>
-
-    <!-- Mobile Instagram Bio Quick Action Bar -->
-    <div class="container bio-quick-bar">
-      <div class="bio-card-preview">
-        <div class="bio-status">
-          <span class="status-dot"></span>
-          <span>Instagram Profile Hub</span>
-        </div>
-        <a href="#connect" class="bio-connect-btn">
-          <span>Connect</span>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-          >
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </div>
-    </div>
-
-    <main>
-      <!-- ==========================================
-         HERO SECTION (First screen impact)
-         ========================================== -->
-      <section class="hero" id="hero">
-        <div class="container hero-grid">
-          <div class="hero-content">
-            <!-- Availability Badge -->
-            <div class="hero-status-pill reveal-init">
-              <span class="status-dot"></span>
-              <span>Open for Projects &amp; Internships</span>
-            </div>
-
-            <!-- Name & Title -->
-            <h1 class="hero-name reveal-init reveal-delay-1">
-              <span class="gradient-text">Er. Hariom</span> Kumar Ray
-            </h1>
-
-            <div class="hero-subtitle reveal-init reveal-delay-2">
-              Computer Science &amp; Artificial Intelligence Engineer
-            </div>
-
-            <!-- Triple Tag Badges -->
-            <div class="hero-tags-bar reveal-init reveal-delay-2">
-              <span class="hero-tag">Engineering Student</span>
-              <span class="hero-tag-divider">•</span>
-              <span class="hero-tag">AI/ML Enthusiast</span>
-              <span class="hero-tag-divider">•</span>
-              <span class="hero-tag hero-tag-special">Future Entrepreneur</span>
-            </div>
-
-            <!-- Short Introduction -->
-            <p class="hero-intro reveal-init reveal-delay-3">
-              “I'm a Computer Science &amp; Artificial Intelligence engineering
-              student passionate about technology, artificial intelligence,
-              problem solving and building solutions for real-world problems.”
-            </p>
-
-            <!-- Personal Tagline Quote -->
-            <div class="hero-tagline-quote reveal-init reveal-delay-3">
-              “Building with Technology. Thinking Beyond Boundaries.”
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="hero-actions reveal-init reveal-delay-4">
-              <a href="#about" class="btn btn-primary">
-                <span>Explore My Profile</span>
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <polyline points="19 12 12 19 5 12"></polyline>
-                </svg>
-              </a>
-              <a href="#connect" class="btn btn-secondary">
-                <span>Connect With Me</span>
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="12" y1="8" x2="12" y2="12"></line>
-                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Hero Visual / Profile Photo Showcase -->
-          <div class="hero-visual reveal-init reveal-delay-2">
-            <div class="avatar-wrapper">
-              <div class="avatar-ring-glow"></div>
-
-              <div class="avatar-glass-frame">
-                <!-- 
-                ============================================================
-                HOW TO USE YOUR OWN PHOTO:
-                Place your photo in the assets/ folder (e.g., assets/hariom.jpg)
-                and update the src attribute below to src="assets/hariom.jpg".
-                ============================================================
-              -->
-                <img
-                  src="assets/profile.jpg"
-                  alt="Er. Hariom Kumar Ray - Computer Science & AI Engineer"
-                  class="avatar-img"
-                  id="profileAvatarImg"
-                  onerror="this.src = 'assets/avatar-placeholder.svg'"
-                  loading="eager"
-                />
-              </div>
-
-              <!-- Floating Quick Badges -->
-              <div class="float-badge float-badge-ai">
-                <div class="badge-icon-box">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
-                    <path d="M12 12L2.5 7.5"></path>
-                    <path d="M12 12v10"></path>
-                  </svg>
-                </div>
-                <div>
-                  <div class="badge-text-top">Domain</div>
-                  <div class="badge-text-bottom">AI &amp; ML Focus</div>
-                </div>
-              </div>
-
-              <div class="float-badge float-badge-status">
-                <div class="badge-icon-box">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                    <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
-                  </svg>
-                </div>
-                <div>
-                  <div class="badge-text-top">Status</div>
-                  <div class="badge-text-bottom">7th Semester CSE</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================
-         QUICK INTRODUCTION ("Hello, I'm Hariom 👋")
-         ========================================== -->
-      <section class="section" id="about">
-        <div class="container">
-          <div class="intro-grid">
-            <div class="intro-card-main reveal-init">
-              <h2 class="intro-greeting">
-                Hello, I'm <span class="gradient-emerald">Hariom</span> 👋
-              </h2>
-              <p class="intro-paragraph">
-                “I am an engineering student pursuing B.Tech in Computer Science
-                &amp; Engineering with Artificial Intelligence. I enjoy learning
-                about programming, AI/ML and technology while working on
-                practical projects that can solve real-world problems.”
-              </p>
-              <div class="meta-subtext">
-                Committed to combining rigorous algorithmic problem-solving with
-                cutting-edge artificial intelligence systems to engineer
-                scalable, high-impact digital products.
-              </div>
-            </div>
-
-            <div class="intro-meta-grid reveal-init reveal-delay-2">
-              <!-- Currently Card -->
-              <div class="meta-item-card">
-                <div class="meta-icon">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                </div>
-                <div class="meta-content-wrap">
-                  <span class="meta-label">Currently</span>
-                  <span class="meta-value">7th Semester</span>
-                  <span class="meta-subtext">Final Year Engineer</span>
-                </div>
-              </div>
-
-              <!-- Branch Card -->
-              <div class="meta-item-card">
-                <div class="meta-icon">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                    <polyline points="2 17 12 22 22 17"></polyline>
-                    <polyline points="2 12 12 17 22 12"></polyline>
-                  </svg>
-                </div>
-                <div class="meta-content-wrap">
-                  <span class="meta-label">Branch</span>
-                  <span class="meta-value">CSE — AI</span>
-                  <span class="meta-subtext">Artificial Intelligence</span>
-                </div>
-              </div>
-
-              <!-- College Card -->
-              <div class="meta-item-card">
-                <div class="meta-icon">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      d="M3 21h18M3 7v14M21 7v14M6 7V3h12v4M9 11h2M9 15h2M13 11h2M13 15h2"
-                    />
-                  </svg>
-                </div>
-                <div class="meta-content-wrap">
-                  <span class="meta-label">College</span>
-                  <span class="meta-value">GEC, Munger</span>
-                  <span class="meta-subtext">Govt. Engineering College</span>
-                </div>
-              </div>
-
-              <!-- Location Card -->
-              <div class="meta-item-card">
-                <div class="meta-icon">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
-                    ></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                </div>
-                <div class="meta-content-wrap">
-                  <span class="meta-label">Based in</span>
-                  <span class="meta-value">Bihar, India</span>
-                  <span class="meta-subtext">Available Globally</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================
-         EDUCATION SECTION
-         ========================================== -->
-      <section class="section" id="education">
-        <div class="container education-container">
-          <div class="section-header reveal-init">
-            <div class="section-tag">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
-              </svg>
-              Academic Foundation
-            </div>
-            <h2 class="section-title">Education</h2>
-            <p class="section-desc">
-              Pursuing formal engineering excellence in Computer Science and
-              specialized Artificial Intelligence.
-            </p>
-          </div>
-
-          <div class="education-timeline-card reveal-init reveal-delay-1">
-            <div class="edu-header">
-              <div>
-                <h3 class="edu-degree">
-                  B.Tech — Computer Science &amp; Engineering (Artificial
-                  Intelligence)
-                </h3>
-                <div class="edu-college">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      d="M3 21h18M3 7v14M21 7v14M6 7V3h12v4M9 11h2M9 15h2M13 11h2M13 15h2"
-                    />
-                  </svg>
-                  Government Engineering College, Munger
-                </div>
-              </div>
-              <div class="edu-badge-current">
-                <span class="status-dot"></span>
-                Currently in 7th Semester
-              </div>
-            </div>
-
-            <p style="color: var(--text-secondary); line-height: 1.7">
-              Undergraduate curriculum focused on core computer science
-              foundations, algorithm design, intelligent systems, deep neural
-              networks, operating systems, and data engineering.
-            </p>
-
-            <div class="edu-details-list">
-              <div class="edu-detail-pill">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                >
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>Specialization: Artificial Intelligence</span>
-              </div>
-              <div class="edu-detail-pill">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                >
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>Degree: Bachelor of Technology (B.Tech)</span>
-              </div>
-              <div class="edu-detail-pill">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                >
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>Institution: GEC Munger, Bihar</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================
-         TECHNICAL SKILLS SECTION (No Fake %)
-         ========================================== -->
-      <section class="section" id="skills">
-        <div class="container">
-          <div class="section-header reveal-init">
-            <div class="section-tag">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
-              Competencies &amp; Tools
-            </div>
-            <h2 class="section-title">Technical Skills</h2>
-            <p class="section-desc">
-              Core languages, computer science foundations, systems, and
-              intelligent technologies.
-            </p>
-          </div>
-
-          <div class="skills-grid">
-            <!-- Programming Languages -->
-            <div class="skill-category-card reveal-init reveal-delay-1">
-              <div class="skill-cat-header">
-                <div class="skill-cat-icon">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <polyline points="16 18 22 12 16 6"></polyline>
-                    <polyline points="8 6 2 12 8 18"></polyline>
-                  </svg>
-                </div>
-                <h3 class="skill-cat-title">Programming Languages</h3>
-              </div>
-              <div class="skill-chips-wrap">
-                <div class="skill-chip">
-                  <span class="skill-chip-dot"></span>
-                  <span>Python</span>
-                </div>
-                <div class="skill-chip">
-                  <span class="skill-chip-dot"></span>
-                  <span>C</span>
-                </div>
-                <div class="skill-chip">
-                  <span class="skill-chip-dot"></span>
-                  <span>JavaScript</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- AI & Machine Learning -->
-            <div class="skill-category-card reveal-init reveal-delay-2">
-              <div class="skill-cat-header">
-                <div class="skill-cat-icon">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
-                  </svg>
-                </div>
-                <h3 class="skill-cat-title">AI &amp; Machine Learning</h3>
-              </div>
-              <div class="skill-chips-wrap">
-                <div class="skill-chip">
-                  <span class="skill-chip-dot"></span>
-                  <span>Artificial Intelligence</span>
-                </div>
-                <div class="skill-chip">
-                  <span class="skill-chip-dot"></span>
-                  <span>Machine Learning</span>
-                </div>
-                <div class="skill-chip">
-                  <span class="skill-chip-dot"></span>
-                  <span>Sentiment Analysis</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Core CS & Engineering -->
-            <div class="skill-category-card reveal-init reveal-delay-3">
-              <div class="skill-cat-header">
-                <div class="skill-cat-icon">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <rect
-                      x="2"
-                      y="2"
-                      width="20"
-                      height="8"
-                      rx="2"
-                      ry="2"
-                    ></rect>
-                    <rect
-                      x="2"
-                      y="14"
-                      width="20"
-                      height="8"
-                      rx="2"
-                      ry="2"
-                    ></rect>
-                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                  </svg>
-                </div>
-                <h3 class="skill-cat-title">Core Computer Science</h3>
-              </div>
-              <div class="skill-chips-wrap">
-                <div class="skill-chip">
-                  <span class="skill-chip-dot"></span>
-                  <span>Data Structures &amp; Algorithms</span>
-                </div>
-                <div class="skill-chip">
-                  <span class="skill-chip-dot"></span>
-                  <span>Object-Oriented Programming</span>
-                </div>
-                <div class="skill-chip">
-                  <span class="skill-chip-dot"></span>
-                  <span>Operating Systems</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Databases & Backend -->
-            <div class="skill-category-card reveal-init reveal-delay-4">
-              <div class="skill-cat-header">
-                <div class="skill-cat-icon">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                  </svg>
-                </div>
-                <h3 class="skill-cat-title">Data &amp; Databases</h3>
-              </div>
-              <div class="skill-chips-wrap">
-                <div class="skill-chip">
-                  <span class="skill-chip-dot"></span>
-                  <span>SQL</span>
-                </div>
-                <div class="skill-chip">
-                  <span class="skill-chip-dot"></span>
-                  <span>MySQL</span>
-                </div>
-                <div class="skill-chip">
-                  <span class="skill-chip-dot"></span>
-                  <span>Relational Modeling</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================
-         PROJECTS SECTION (Featured: Mushibat Healthcare)
-         ========================================== -->
-      <section class="section" id="projects">
-        <div class="container">
-          <div class="section-header reveal-init">
-            <div class="section-tag">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"
-                ></path>
-              </svg>
-              Innovations &amp; Builds
-            </div>
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-desc">
-              Engineered solutions solving real societal bottlenecks through
-              modern digital architecture.
-            </p>
-          </div>
-
-          <!-- Featured Project: Mushibat Healthcare -->
-          <div class="project-card-featured reveal-init">
-            <div class="project-badge-top">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-              >
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-              </svg>
-              Featured Healthcare Platform
-            </div>
-
-            <h3 class="project-title">Mushibat Healthcare</h3>
-
-            <p class="project-description">
-              “Mushibat Healthcare is a healthcare appointment platform designed
-              to make hospital appointments easier and reduce unnecessary
-              waiting time for patients.”
-            </p>
-
-            <div class="project-features-title">
-              Core System Architecture &amp; Features:
-            </div>
-
-            <div class="project-features-grid">
-              <div class="feature-item-card">
-                <div class="feature-icon-box">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  </svg>
-                </div>
-                <span class="feature-name">Hospital Search</span>
-              </div>
-
-              <div class="feature-item-card">
-                <div class="feature-icon-box">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="8.5" cy="7" r="4"></circle>
-                    <polyline points="17 11 19 13 23 9"></polyline>
-                  </svg>
-                </div>
-                <span class="feature-name">Doctor Selection</span>
-              </div>
-
-              <div class="feature-item-card">
-                <div class="feature-icon-box">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <rect
-                      x="3"
-                      y="4"
-                      width="18"
-                      height="18"
-                      rx="2"
-                      ry="2"
-                    ></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                </div>
-                <span class="feature-name">Appointment Booking</span>
-              </div>
-
-              <div class="feature-item-card">
-                <div class="feature-icon-box">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                    ></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                </div>
-                <span class="feature-name">Patient Details</span>
-              </div>
-
-              <div class="feature-item-card">
-                <div class="feature-icon-box">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
-                    ></path>
-                    <line x1="12" y1="9" x2="12" y2="13"></line>
-                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                  </svg>
-                </div>
-                <span class="feature-name">Emergency / Normal Appointment</span>
-              </div>
-
-              <div class="feature-item-card">
-                <div class="feature-icon-box">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <rect
-                      x="2"
-                      y="3"
-                      width="20"
-                      height="14"
-                      rx="2"
-                      ry="2"
-                    ></rect>
-                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                  </svg>
-                </div>
-                <span class="feature-name"
-                  >Digital Appointment Information</span
-                >
-              </div>
-            </div>
-
-            <div class="project-action-row">
-              <!-- Project Link -->
-              <a
-                href="#projects"
-                class="btn btn-primary"
-                onclick="
-                  alert(
-                    'Mushibat Healthcare is organized in this repository under mushibat-healthcare.',
-                  );
-                  return false;
-                "
-              >
-                <span>View Project</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                  ></path>
-                  <polyline points="15 3 21 3 21 9"></polyline>
-                  <line x1="10" y1="14" x2="21" y2="3"></line>
-                </svg>
-              </a>
-              <!-- Interactive Details Modal Trigger -->
-              <button class="btn btn-secondary" id="openProjectModalBtn">
-                <span>Project Details</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="12" y1="16" x2="12" y2="12"></line>
-                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Featured Project 2: AI Breast Cancer Detection -->
-          <div
-            class="project-card-featured reveal-init"
-            style="margin-top: 36px"
-          >
-            <div class="project-badge-top">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-              >
-                <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
-              </svg>
-              AI &amp; Biomedical Machine Learning
-            </div>
-
-            <h3 class="project-title">
-              AI-Based Breast Cancer Detection and Risk Classification
-            </h3>
-
-            <p class="project-description">
-              “An advanced medical diagnostic intelligence system utilizing
-              machine learning algorithms to accurately classify cellular biopsy
-              samples into benign or malignant tumors, providing clinical risk
-              stratification for early-stage intervention.”
-            </p>
-
-            <div class="project-features-title">
-              Core System Capabilities &amp; ML Architecture:
-            </div>
-
-            <div class="project-features-grid">
-              <div class="feature-item-card">
-                <div class="feature-icon-box">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 14 14"></polyline>
-                  </svg>
-                </div>
-                <span class="feature-name">Biopsy Feature Extraction</span>
-              </div>
-
-              <div class="feature-item-card">
-                <div class="feature-icon-box">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </div>
-                <span class="feature-name"
-                  >Benign vs Malignant Classification</span
-                >
-              </div>
-
-              <div class="feature-item-card">
-                <div class="feature-icon-box">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    ></polygon>
-                  </svg>
-                </div>
-                <span class="feature-name">Risk Tier Stratification</span>
-              </div>
-
-              <div class="feature-item-card">
-                <div class="feature-icon-box">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <line x1="18" y1="20" x2="18" y2="10"></line>
-                    <line x1="12" y1="20" x2="12" y2="4"></line>
-                    <line x1="6" y1="20" x2="6" y2="14"></line>
-                  </svg>
-                </div>
-                <span class="feature-name">High Accuracy Analytics</span>
-              </div>
-
-              <div class="feature-item-card">
-                <div class="feature-icon-box">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <rect
-                      x="2"
-                      y="3"
-                      width="20"
-                      height="14"
-                      rx="2"
-                      ry="2"
-                    ></rect>
-                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                  </svg>
-                </div>
-                <span class="feature-name">Predictive Decision Support</span>
-              </div>
-
-              <div class="feature-item-card">
-                <div class="feature-icon-box">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                    ></path>
-                  </svg>
-                </div>
-                <span class="feature-name">Diagnostic Reporting</span>
-              </div>
-            </div>
-
-            <div class="project-action-row">
-              <a
-                href="https://github.com/hariomkumar4572"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                <span>View On GitHub</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                  ></path>
-                  <polyline points="15 3 21 3 21 9"></polyline>
-                  <line x1="10" y1="14" x2="21" y2="3"></line>
-                </svg>
-              </a>
-              <span class="skill-chip" style="margin-left: 8px"
-                >Python • Scikit-Learn • Machine Learning • Data Modeling</span
-              >
-            </div>
-          </div>
-
-          <!-- 
-          ============================================================
-          ADD FUTURE PROJECTS HERE:
-          Duplicate the project-card-featured container above.
-          ============================================================
-        --></div>
-      </section>
-
-      <!-- ==========================================
-         EXPERIENCE & CERTIFICATIONS SECTION
-         ========================================== -->
-      <section class="section" id="experience">
-        <div class="container">
-          <div class="section-header reveal-init">
-            <div class="section-tag">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-              </svg>
-              Industry &amp; Research Credentials
-            </div>
-            <h2 class="section-title">Experience &amp; Certifications</h2>
-            <p class="section-desc">
-              Factual internships, research contributions, and recognized
-              technical certifications.
-            </p>
-          </div>
-
-          <div class="exp-grid">
-            <!-- AI-Based Breast Cancer Detection Card -->
-            <div class="exp-card reveal-init">
-              <div>
-                <span class="exp-card-type type-internship"
-                  >Machine Learning Project</span
-                >
-                <h3 class="exp-org">AI &amp; Healthcare Diagnostics</h3>
-                <div class="exp-title">
-                  AI-Based Breast Cancer Detection and Risk Classification Using
-                  Machine Learning
-                </div>
-              </div>
-              <div class="exp-topic-box">
-                <div class="exp-topic-label">Core Implementation</div>
-                <div class="exp-topic-val">
-                  Malignancy Prediction, Feature Engineering &amp; Clinical Risk
-                  Stratification
-                </div>
-              </div>
-            </div>
-            <!-- IIIT Bhagalpur Card -->
-            <div class="exp-card reveal-init reveal-delay-1">
-              <div>
-                <span class="exp-card-type type-internship"
-                  >Research Internship</span
-                >
-                <h3 class="exp-org">IIIT Bhagalpur</h3>
-                <div class="exp-title">Research Paper Internship</div>
-              </div>
-              <div class="exp-topic-box">
-                <div class="exp-topic-label">Research Topic</div>
-                <div class="exp-topic-val">
-                  Sentiment Analysis of Social Media
-                </div>
-              </div>
-            </div>
-
-            <!-- TING Works LLP Mumbai Card -->
-            <div class="exp-card reveal-init reveal-delay-2">
-              <div>
-                <span class="exp-card-type type-internship"
-                  >Industry Internship</span
-                >
-                <h3 class="exp-org">TING Works LLP</h3>
-                <div class="exp-title">Internship Experience</div>
-              </div>
-              <div class="exp-topic-box">
-                <div class="exp-topic-label">Location</div>
-                <div class="exp-topic-val">Mumbai, India</div>
-              </div>
-            </div>
-
-            <!-- Cisco Networking Academy Card -->
-            <div class="exp-card reveal-init reveal-delay-3">
-              <div>
-                <span class="exp-card-type type-cert"
-                  >Global Certification</span
-                >
-                <h3 class="exp-org">Cisco Networking Academy</h3>
-                <div class="exp-title">Certification</div>
-              </div>
-              <div class="exp-topic-box">
-                <div class="exp-topic-label">Domain</div>
-                <div class="exp-topic-val">Computer Networks &amp; Systems</div>
-              </div>
-            </div>
-
-            <!-- Codec Technology Card -->
-            <div class="exp-card reveal-init reveal-delay-4">
-              <div>
-                <span class="exp-card-type type-cert"
-                  >Technical Certification</span
-                >
-                <h3 class="exp-org">Codec Technology</h3>
-                <div class="exp-title">Web Development Certification</div>
-              </div>
-              <div class="exp-topic-box">
-                <div class="exp-topic-label">Domain</div>
-                <div class="exp-topic-val">
-                  Web Engineering &amp; Modern Frameworks
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================
-         CURRENTLY SECTION ("What I'm Doing Now")
-         ========================================== -->
-      <section class="section" id="currently">
-        <div class="container">
-          <div class="currently-box reveal-init">
-            <div class="currently-header">
-              <span class="beacon-pulse"></span>
-              <h2 class="currently-title">What I'm Doing Now</h2>
-            </div>
-
-            <p class="currently-text">
-              “Currently developing my technical skills, working on projects and
-              exploring AI/ML, programming and backend development.”
-            </p>
-
-            <div class="currently-tags-container">
-              <div class="currently-tag-card">
-                <div class="tag-badge-label">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                  >
-                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                  </svg>
-                  Learning
-                </div>
-                <div class="tag-badge-content">
-                  AI/ML • Python • Backend • DSA
-                </div>
-              </div>
-
-              <div class="currently-tag-card">
-                <div class="tag-badge-label">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                  >
-                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                    <polyline points="2 17 12 22 22 17"></polyline>
-                    <polyline points="2 12 12 17 22 12"></polyline>
-                  </svg>
-                  Building
-                </div>
-                <div class="tag-badge-content">Real-world projects</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================
-         MY VISION SECTION (Future Tech Entrepreneur)
-         ========================================== -->
-      <section class="section" id="vision">
-        <div class="container">
-          <div class="vision-showcase reveal-init">
-            <div class="vision-tag">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-              >
-                <polygon
-                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                ></polygon>
-              </svg>
-              My Vision
-            </div>
-
-            <blockquote class="vision-quote-primary">
-              “Technology should not just be learned — it should be used to
-              solve real problems.”
-            </blockquote>
-
-            <div class="vision-quote-secondary">
-              “I want to build meaningful technology products and eventually
-              start my own company.”
-            </div>
-
-            <div class="vision-signature-badge">
-              <span>Er. Hariom Kumar Ray</span>
-              <span>•</span>
-              <span style="color: var(--emerald-400)">Founder Mindset</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================
-         LET'S CONNECT / SOCIAL SECTION
-         ========================================== -->
-      <!-- ==========================================
-         CONNECT WITH ME / SOCIAL PROFILES SECTION
-         ========================================== -->
-      <section class="section" id="connect">
-        <div class="container">
-          <div class="connect-card-box reveal-init">
-            <div class="section-tag" style="margin-bottom: 14px">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                ></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              Let's Collaborate
-            </div>
-
-            <h2 class="section-title">Connect With Me</h2>
-            <p class="connect-header-desc">
-              “Have an idea, opportunity or simply want to connect? Feel free to
-              reach out across any of my official profiles.”
-            </p>
-
-            <!-- Profile Photo Identity Card -->
-            <div class="connect-profile-card">
-              <div class="connect-avatar-frame">
-                <img
-                  src="assets/profile.jpg"
-                  alt="Er. Hariom Kumar Ray"
-                  class="connect-avatar-img"
-                  onerror="this.src = 'assets/avatar-placeholder.svg'"
-                />
-                <div class="connect-avatar-glow"></div>
-              </div>
-              <div class="connect-profile-details">
-                <div class="connect-name-row">
-                  <span class="connect-name">Er. Hariom Kumar Ray</span>
-                  <span class="brand-verified" title="Verified Profile">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15l-5-5 1.41-1.41L11 14.17l7.59-7.59L20 8l-9 9z"
-                      />
-                    </svg>
-                  </span>
-                </div>
-                <div class="connect-role">
-                  Computer Science &amp; Artificial Intelligence Engineer
-                </div>
-                <div class="connect-motto">
-                  “Building with Technology. Thinking Beyond Boundaries.”
-                </div>
-              </div>
-            </div>
-
-            <!-- 
-            ============================================================
-            EDITABLE SOCIAL LINKS PLACEHOLDERS:
-            Update URLs easily in the HTML hrefs below or via SOCIAL_CONFIG in js/main.js
-            ============================================================
-          -->
-            <div class="social-grid">
-              <!-- INSTAGRAM -->
-              <!-- PLACEHOLDER: YOUR_INSTAGRAM_URL -->
-              <a
-                href="https://www.instagram.com/00.hariom_?stkn=MXJ3cHdyM2plcnhoeA=="
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-card social-card-instagram"
-                id="linkInstagram"
-                aria-label="Visit Hariom's Instagram Profile"
-              >
-                <div class="social-icon-frame icon-instagram">
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <rect
-                      x="2"
-                      y="2"
-                      width="20"
-                      height="20"
-                      rx="5"
-                      ry="5"
-                    ></rect>
-                    <path
-                      d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
-                    ></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </div>
-                <div class="social-meta-info">
-                  <span class="social-platform-name">Instagram</span>
-                  <span class="social-action-hint"
-                    >@00.hariom_ • Follow / DM</span
-                  >
-                </div>
-                <div class="social-external-arrow">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                  >
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </div>
-              </a>
-
-              <!-- LINKEDIN -->
-              <!-- PLACEHOLDER: YOUR_LINKEDIN_URL -->
-              <a
-                href="https://www.linkedin.com/in/hariom-kumar-ray-604155287/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-card social-card-linkedin"
-                id="linkLinkedin"
-                aria-label="Connect with Hariom on LinkedIn"
-              >
-                <div class="social-icon-frame icon-linkedin">
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                    ></path>
-                    <rect x="2" y="9" width="4" height="12"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                  </svg>
-                </div>
-                <div class="social-meta-info">
-                  <span class="social-platform-name">LinkedIn</span>
-                  <span class="social-action-hint"
-                    >Hariom Kumar Ray • Connect</span
-                  >
-                </div>
-                <div class="social-external-arrow">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                  >
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </div>
-              </a>
-
-              <!-- GITHUB -->
-              <!-- PLACEHOLDER: YOUR_GITHUB_URL -->
-              <a
-                href="https://github.com/hariomkumar4572"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-card social-card-github"
-                id="linkGithub"
-                aria-label="Check Hariom's GitHub Repositories"
-              >
-                <div class="social-icon-frame icon-github">
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                    ></path>
-                  </svg>
-                </div>
-                <div class="social-meta-info">
-                  <span class="social-platform-name">GitHub</span>
-                  <span class="social-action-hint"
-                    >hariomkumar4572 • Projects</span
-                  >
-                </div>
-                <div class="social-external-arrow">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                  >
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </div>
-              </a>
-
-              <!-- FACEBOOK -->
-              <!-- PLACEHOLDER: YOUR_FACEBOOK_URL -->
-              <a
-                href="https://www.facebook.com/share/1D9sGregto/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-card social-card-facebook"
-                id="linkFacebook"
-                aria-label="Connect with Hariom on Facebook"
-              >
-                <div class="social-icon-frame icon-facebook">
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
-                    ></path>
-                  </svg>
-                </div>
-                <div class="social-meta-info">
-                  <span class="social-platform-name">Facebook</span>
-                  <span class="social-action-hint">Hariom Ray • Profile</span>
-                </div>
-                <div class="social-external-arrow">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                  >
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </div>
-              </a>
-
-              <!-- X / TWITTER -->
-              <!-- PLACEHOLDER: YOUR_TWITTER_URL -->
-              <a
-                href="https://x.com/hariomr36901853"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-card social-card-twitter"
-                id="linkTwitter"
-                aria-label="Follow Hariom on X / Twitter"
-              >
-                <div class="social-icon-frame icon-twitter">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-                    />
-                  </svg>
-                </div>
-                <div class="social-meta-info">
-                  <span class="social-platform-name">X / Twitter</span>
-                  <span class="social-action-hint"
-                    >@hariomr36901853 • Follow</span
-                  >
-                </div>
-                <div class="social-external-arrow">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                  >
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </div>
-              </a>
-
-              <!-- EMAIL DIRECT -->
-              <!-- PLACEHOLDER: YOUR_EMAIL -->
-              <a
-                href="mailto:hariom995522@gmail.com"
-                class="social-card social-card-email"
-                id="linkEmail"
-                aria-label="Send direct email to Hariom"
-              >
-                <div class="social-icon-frame icon-email">
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                    ></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                  </svg>
-                </div>
-                <div class="social-meta-info">
-                  <span class="social-platform-name">Email</span>
-                  <span class="social-action-hint">hariom995522@gmail.com</span>
-                </div>
-                <div class="social-external-arrow">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                  >
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </div>
-              </a>
-            </div>
-
-            <!-- Email 1-Click Copy Bar -->
-            <div class="email-copy-bar">
-              <span class="copy-toast" id="copyToast"
-                >Email Copied to Clipboard! ✓</span
-              >
-              <div class="email-details-inline">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                  ></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-                <span class="email-display-text" id="emailAddressText"
-                  >hariom995522@gmail.com</span
-                >
-              </div>
-              <button
-                class="btn-copy-email"
-                id="copyEmailBtn"
-                aria-label="Copy email address"
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                >
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path
-                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
-                  ></path>
-                </svg>
-                <span>Copy Email</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ==========================================
-       FOOTER
-       ========================================== -->
-    <footer class="footer">
-      <div class="container">
-        <h3 class="footer-brand-title">Er. Hariom Kumar Ray</h3>
-        <div class="footer-subtitle">
-          Computer Science &amp; Artificial Intelligence Engineer
-        </div>
-        <div class="footer-motto">“Building. Learning. Creating.”</div>
-        <div class="footer-copyright">
-          &copy; <span id="currentYear">2026</span> Er. Hariom Kumar Ray.
-          Designed with modern engineering precision.
-        </div>
-      </div>
-    </footer>
-
-    <!-- Back to Top Button -->
-    <button class="back-to-top" id="backToTopBtn" aria-label="Back to Top">
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <line x1="12" y1="19" x2="12" y2="5"></line>
-        <polyline points="5 12 12 5 19 12"></polyline>
-      </svg>
-    </button>
-
-    <!-- ==========================================
-       PROJECT DETAILS MODAL (Mushibat Healthcare)
-       ========================================== -->
-    <div
-      class="modal-overlay"
-      id="projectModal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modalProjectTitle"
-    >
-      <div class="modal-card">
-        <button
-          class="modal-close-btn"
-          id="closeModalBtn"
-          aria-label="Close Project Details Modal"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-
-        <div class="project-badge-top" style="margin-bottom: 12px">
-          Full Architectural Overview
-        </div>
-        <h2 class="modal-title" id="modalProjectTitle">Mushibat Healthcare</h2>
-        <div class="modal-subtitle">
-          Digital Healthcare Appointment &amp; Queue Elimination System
-        </div>
-
-        <div class="modal-body-section">
-          <div class="modal-section-h">The Core Problem</div>
-          <p
-            style="
-              color: var(--text-secondary);
-              line-height: 1.65;
-              font-size: 0.95rem;
-            "
-          >
-            In traditional hospital setups, patients endure lengthy physical
-            queues, unclear doctor availability schedules, and emergency delays.
-            Mushibat Healthcare was engineered to eliminate unnecessary waiting
-            times by digitizing the complete intake lifecycle.
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="hero__who">Er. Hariom Kumar Ray · CSE (AI), GEC Munger</p>
+          <h1 id="hero-title" class="hero__title">Hi, I’m Hariom.</h1>
+          <p class="hero__lede">I build practical AI: RAG chatbots, agents and machine learning.</p>
+          <p class="hero__open"><span class="pulse" aria-hidden="true"></span>Open to AI/ML and Generative AI roles and internships</p>
+          <p class="hero__place">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>
+            Bihar, India<span class="clock js-only"> · <time id="ist-time"></time> IST</span>
           </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#work">See my projects</a>
+            <a class="btn btn--line" href="#resume" data-open-resume>Open my résumé</a>
+          </div>
+          <button class="hero__tour js-only" type="button" data-tour-start>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
+            Take the tour <span class="muted">· about a minute</span>
+          </button>
         </div>
 
-        <div class="modal-body-section">
-          <div class="modal-section-h">End-to-End Workflow</div>
-          <ul
-            style="
-              color: var(--text-secondary);
-              line-height: 1.8;
-              font-size: 0.92rem;
-              padding-left: 18px;
-              list-style: disc;
-            "
-          >
-            <li>
-              <strong>Hospital Search:</strong> Patients discover accredited
-              hospitals with real-time department status.
-            </li>
-            <li>
-              <strong>Doctor Selection:</strong> Transparent physician profiles,
-              specialties, and consult slots.
-            </li>
-            <li>
-              <strong>Appointment Booking:</strong> Real-time reservation with
-              instant confirmation.
-            </li>
-            <li>
-              <strong>Patient Details:</strong> Streamlined intake form
-              capturing vitals and prior history.
-            </li>
-            <li>
-              <strong>Emergency vs. Normal:</strong> Priority triage queuing to
-              route urgent cases instantly.
-            </li>
-            <li>
-              <strong>Digital Token Info:</strong> Digital appointment slip with
-              QR verification for desk check-ins.
-            </li>
+        <div class="hero__stage">
+          <figure class="stage" id="stage">
+            <img class="stage__poster" src="assets/hero-poster.webp" width="1280" height="960"
+                 alt="Hariom's study desk at dusk: a lit desk lamp, a monitor showing Python code, a notebook, a steel chai glass, a plant and a paper hospital token, beside a window over the Ganga at Munger."
+                 fetchpriority="high" decoding="async">
+            <div class="stage__canvas" id="stage-canvas"></div>
+            <p class="stage__label" id="stage-label" aria-hidden="true"></p>
+            <p class="stage__hint js-only" aria-hidden="true">Hover or tap the desk</p>
+          </figure>
+          <div class="desk-keys" role="group" aria-label="Desk objects">
+            <a class="desk-key" href="#game" data-desk="monitor"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-monitor"/></svg><span><b>Monitor</b> Play Token Rush</span></a>
+            <a class="desk-key" href="#resume" data-desk="notebook" data-open-resume><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><span><b>Notebook</b> Résumé</span></a>
+            <a class="desk-key" href="#mushibat" data-desk="token"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ticket"/></svg><span><b>Token</b> Mushibat Healthcare</span></a>
+            <a class="desk-key" href="#journey" data-desk="window"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-window"/></svg><span><b>Window</b> My journey</span></a>
+            <button class="desk-key js-only" type="button" data-desk="lamp" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"/></svg><span><b>Lamp</b> <span class="lamp-state">On</span></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PROJECTS ============================== -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="work-title">Projects</h2>
+          <p>Two major projects with full case studies: EchoAI, explainable deep learning for heart ultrasound, and ApnaGo, a full-stack bus app. Then an interview agent built on Gemini, a machine learning study and a hospital token system.</p>
+        </header>
+
+        <!-- ===== Featured: the two major projects, each with its own case-study page ===== -->
+        <div class="featured">
+          <article class="feat feat--echo" id="echoai" aria-labelledby="f1-title">
+            <div class="feat__text">
+              <p class="feat__kicker">AI · Deep learning · Explainable AI · College team project</p>
+              <h3 id="f1-title">EchoAI <span class="feat__full">An Explainable Multi-Task Deep Learning Framework for Automated Echocardiography Analysis</span></h3>
+              <p>Reads heart ultrasound images and videos: a U-Net outlines the left ventricle, Grad-CAM and Integrated Gradients show what the model looked at, and a FastAPI + React app runs it all. EF estimation with R(2+1)D-18 is still training.</p>
+              <dl class="feat__facts" aria-label="CAMUS LV segmentation, test set of 50 patients and 200 images">
+                <div><dt>Dice</dt><dd>0.9406</dd></div>
+                <div><dt>IoU</dt><dd>0.8899</dd></div>
+                <div><dt>HD95</dt><dd>3.66 <small>mm</small></dd></div>
+              </dl>
+              <ul class="tags" aria-label="Technology">
+                <li>Python</li><li>PyTorch</li><li>U-Net</li><li>R(2+1)D-18</li><li>OpenCV</li><li>FastAPI</li><li>React</li><li>Explainable AI</li>
+              </ul>
+              <p class="feat__cta">
+                <a class="btn btn--primary" href="projects/echoai.html">Read the EchoAI case study</a>
+                <span class="muted">CAMUS test set · 50 patients, 200 images</span>
+              </p>
+            </div>
+            <a class="feat__visual" href="projects/echoai.html" tabindex="-1" aria-hidden="true">
+              <span class="device device--browser tilt">
+                <span class="device__bar"><i></i><i></i><i></i><span>EchoAI · Dashboard</span></span>
+                <img src="assets/projects/echoai/app-dashboard-sm.webp" alt="" width="800" height="500" loading="lazy">
+              </span>
+            </a>
+          </article>
+
+          <article class="feat feat--apna" id="apnago" aria-labelledby="f2-title">
+            <a class="feat__visual" href="projects/apnago.html" tabindex="-1" aria-hidden="true">
+              <span class="feat__phones">
+                <span class="device device--phone tilt tilt--left"><img src="assets/projects/apnago/ph-city-bus-sm.webp" alt="" width="320" height="693" loading="lazy"></span>
+                <span class="device device--phone"><img src="assets/projects/apnago/ph-home-sm.webp" alt="" width="320" height="693" loading="lazy"></span>
+                <span class="device device--phone tilt"><img src="assets/projects/apnago/ph-profile-card-sm.webp" alt="" width="320" height="693" loading="lazy"></span>
+              </span>
+            </a>
+            <div class="feat__text">
+              <p class="feat__kicker">Mobile app · Full stack · Darbhanga, Bihar</p>
+              <h3 id="f2-title">ApnaGo <span class="feat__full">Smart Bus Transportation Application</span></h3>
+              <p>A React Native passenger app with OTP sign-in, bus search, maps, bus rental booking, signed QR cards, SOS and a wallet, backed by a Node.js and Express API on SQLite, plus an admin web console.</p>
+              <dl class="feat__facts">
+                <div><dt>App screens</dt><dd>~50</dd></div>
+                <div><dt>Database tables</dt><dd>28</dd></div>
+                <div><dt>User roles</dt><dd>4</dd></div>
+              </dl>
+              <ul class="tags" aria-label="Technology">
+                <li>React Native</li><li>Expo</li><li>TypeScript</li><li>Expo Router</li><li>Node.js</li><li>Express.js</li><li>JWT</li><li>Zod</li>
+              </ul>
+              <p class="feat__cta">
+                <a class="btn btn--primary" href="projects/apnago.html">Read the ApnaGo case study</a>
+                <span class="muted">Runs on demo data for now</span>
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="more-head">More projects</h3>
+
+        <!-- AI Resume Interview Agent -->
+        <article class="proj proj--agent" id="resume-agent" aria-labelledby="p1-title">
+          <div class="proj__text">
+            <h3 id="p1-title">AI Resume Interview Agent</h3>
+            <p class="proj__context">Main project of my <a href="#wohlig">Generative AI internship at Wohlig</a></p>
+            <p>It reads a résumé against a job description and writes personalised technical interview questions in six categories, instead of generic ones.</p>
+            <p>PyMuPDF pulls the text out of the résumé, the Gemini API compares it with the job, and Gradio gives it a simple interface.</p>
+            <ul class="tags" aria-label="Tools">
+              <li>Python</li><li>Google Colab</li><li>Gemini API</li><li>Gradio</li><li>NLP</li><li>PyMuPDF</li><li>Prompt engineering</li>
+            </ul>
+            <p class="proj__links">
+              <a class="link-arrow" data-link="resumeAgent" href="https://github.com/hariomkumar4572/AI-Resume-Interview-Agent">Code on GitHub<span class="sr-only"> (AI Resume Interview Agent)</span></a>
+            </p>
+          </div>
+          <figure class="flow" aria-labelledby="flow-cap">
+            <figcaption id="flow-cap" class="flow__cap">How it works</figcaption>
+            <ol class="flow__steps">
+              <li><b>Résumé in</b><span>PDF text read with PyMuPDF</span></li>
+              <li><b>Skill extraction</b><span>What the candidate knows</span></li>
+              <li><b>Project and experience analysis</b><span>What they have actually built</span></li>
+              <li><b>Job match</b><span>Gemini compares it with the job description</span></li>
+              <li class="flow__out"><b>Personalised questions</b><span>Six categories, written for this person</span>
+                <span class="slips" aria-hidden="true"><i></i><i></i><i></i></span>
+              </li>
+            </ol>
+          </figure>
+        </article>
+
+        <!-- Breast Cancer Detection -->
+        <article class="proj proj--ml" id="breast-cancer" aria-labelledby="p2-title">
+          <figure class="ml" aria-labelledby="ml-cap">
+            <ol class="ml__steps">
+              <li>WDBC data</li><li>EDA and feature importance</li><li>13 models trained and tuned</li><li>Confusion matrix and ROC-AUC</li>
+            </ol>
+            <div class="ml__models" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i class="is-best">SVM</i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="ml__result">
+              <p><b>98%</b><span>accuracy</span></p>
+              <p><b>100%</b><span>precision</span></p>
+            </div>
+            <figcaption id="ml-cap">13 supervised algorithms compared. SVM did best on this dataset.</figcaption>
+          </figure>
+          <div class="proj__text">
+            <h3 id="p2-title">Breast Cancer Detection using Machine Learning</h3>
+            <p>End-to-end binary classification on the Wisconsin Diagnostic Breast Cancer (WDBC) dataset: is a sample malignant or benign?</p>
+            <p>Exploratory analysis and feature importance came first. Then I trained, tuned and compared 13 supervised algorithms, and validated them with confusion matrices and ROC-AUC curves. SVM reached 98% accuracy and 100% precision on this dataset.</p>
+            <p class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg>Academic project, not a medical diagnosis tool.</p>
+            <ul class="tags" aria-label="Tools">
+              <li>Python</li><li>Scikit-learn</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li>
+            </ul>
+            <p class="proj__links">
+              <a class="link-arrow" data-link="breastCancer" href="https://github.com/hariomkumar4572">More on GitHub<span class="sr-only"> (Breast Cancer Detection)</span></a>
+            </p>
+          </div>
+        </article>
+
+        <!-- Mushibat Healthcare -->
+        <article class="proj proj--token" id="mushibat" aria-labelledby="p3-title">
+          <div class="proj__text">
+            <h3 id="p3-title">Mushibat Healthcare</h3>
+            <p>A hospital appointment platform that makes booking easier and cuts down the time patients spend waiting.</p>
+            <ul class="ticks">
+              <li>Hospital search</li>
+              <li>Doctor selection</li>
+              <li>Appointment booking</li>
+              <li>Patient details</li>
+              <li>Emergency or normal appointment</li>
+              <li>Digital token</li>
+            </ul>
+            <ul class="tags" aria-label="Tools">
+              <li>JavaScript</li><li>HTML</li><li>CSS</li><li>Vite</li>
+            </ul>
+            <p class="proj__links">
+              <a class="link-arrow" data-link="mushibat" href="https://github.com/hariomkumar4572/Mushibat-healthcare">Code on GitHub<span class="sr-only"> (Mushibat Healthcare)</span></a>
+              <a class="link-arrow" href="#game">Play Token Rush, the game it inspired</a>
+            </p>
+          </div>
+          <figure class="slip" aria-labelledby="slip-cap">
+            <div class="slip__paper">
+              <p class="slip__brand">Mushibat Healthcare</p>
+              <p class="slip__kind">Digital token</p>
+              <p class="slip__no"><span>Token</span>07</p>
+              <p class="slip__type"><span class="is-on">Normal</span><span>Emergency</span></p>
+              <ol class="slip__trail">
+                <li>Hospital</li><li>Doctor</li><li>Booking</li><li>Details</li><li>Token</li>
+              </ol>
+            </div>
+            <figcaption id="slip-cap">A sample token, drawn for illustration</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== EXPERIENCE ============================== -->
+    <section class="section exp" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="exp-title">Experience</h2>
+          <p>Generative AI in Mumbai, research in Bhagalpur and frontend work in Mumbai.</p>
+        </header>
+
+        <article class="job job--main" id="wohlig" aria-labelledby="job1-title">
+          <div class="job__head">
+            <h3 id="job1-title">Generative AI Intern</h3>
+            <p class="job__org">Wohlig Transformations · Sion, Mumbai</p>
+            <p class="job__date"><time datetime="2026-10-26">26 October 2026</time> to <time datetime="2026-12-26">26 December 2026</time> · 2 months</p>
+          </div>
+          <p class="job__summary">Two months of hands-on work with Python, the Gemini API, prompt engineering, RAG and AI agents, plus Google’s ADK, MCP and A2A.</p>
+
+          <figure class="rag" aria-labelledby="rag-cap">
+            <ol class="rag__flow">
+              <li class="rag__node rag__node--q"><b>Question</b><span>asked in plain words</span></li>
+              <li class="rag__node"><b>Retrieval</b><span>Vertex AI Vector Search finds matching passages</span></li>
+              <li class="rag__split">
+                <ul>
+                  <li class="rag__node rag__node--yes"><i>Found</i><b>Answer with citations</b><span>Gemini answers and cites the passages inline <em class="cite">[1]</em> <em class="cite">[2]</em></span></li>
+                  <li class="rag__node rag__node--no"><i>Not found</i><b>“No answer found”</b><span>It says so instead of guessing</span></li>
+                </ul>
+              </li>
+            </ol>
+            <figcaption id="rag-cap">The RAG chatbot I built with Gemini, Vertex AI Vector Search and Gradio, evaluated on 10 answerable and unanswerable test cases.</figcaption>
+          </figure>
+
+          <ul class="job__highlights">
+            <li>Main project: the <a href="#resume-agent">AI Resume Interview Agent</a>.</li>
+            <li>A customer-service agent with Gemini function calling: 4 tools and escalation logic, validated on 10 test queries.</li>
+            <li>Six Google Cloud skill badges earned during the internship.</li>
           </ul>
-        </div>
 
-        <div class="modal-body-section">
-          <div class="modal-section-h">Technologies Used</div>
-          <div class="modal-tech-pills">
-            <span class="modal-tech-pill">JavaScript</span>
-            <span class="modal-tech-pill">HTML5 &amp; CSS3</span>
-            <span class="modal-tech-pill">Vite Build Engine</span>
-            <span class="modal-tech-pill">Responsive UI Architecture</span>
-            <span class="modal-tech-pill"
-              >Local Storage / State Management</span
-            >
+          <details class="allwork">
+            <summary>All work at Wohlig</summary>
+            <div class="allwork__body">
+              <ul>
+                <li>Built the <a href="#resume-agent">AI Resume Interview Agent</a>, my main project of the internship.</li>
+                <li>Built a RAG chatbot with Gemini, Vertex AI Vector Search and Gradio, with inline citations and a no-answer fallback. Evaluated on 10 answerable and unanswerable test cases.</li>
+                <li>Compared fixed-size, sentence-aware and semantic chunking on 25 questions using Recall@5 and Recall@10.</li>
+                <li>Developed a customer-service agent using Gemini function calling, with 4 tools and escalation logic. Validated on 10 test queries.</li>
+                <li>Implemented type-safe document extraction with a Gemini response schema and Pydantic, plus a self-repair loop of up to 3 retries.</li>
+                <li>Benchmarked zero-shot, few-shot, role-based, chain-of-thought and self-consistency prompting on 30 support tickets and 15 insurance claims, measuring accuracy and cost per correct answer.</li>
+                <li>Designed a reusable 6-section prompt template and a 3-step prompt chain: extract, generate, select.</li>
+                <li>Explored agent evaluation, agent access governance, authenticated A2A agents, MCP server integration and AI application security with Model Armor.</li>
+              </ul>
+              <h4>Google Cloud skill badges</h4>
+              <ul class="badges">
+                <li><a href="https://www.credly.com/badges/f99d2f63-8fdb-4339-b970-b9fdd4ecff84/public_url">Serve and Query Authenticated A2A Agents with ADK</a></li>
+                <li><a href="https://www.credly.com/badges/91cbc3d9-cc50-4f25-8c9e-7c3d3d68ed79/public_url">Govern Agent Access with Gemini Platform</a></li>
+                <li><a href="https://www.credly.com/badges/05ed531d-8a9b-4819-9d90-8e88470e6fc7/public_url">Evaluate and Improve Agent Development Kit Agents</a></li>
+                <li><a href="https://www.credly.com/badges/d279a209-e27a-4c67-aa3c-a935dd93c5ba/public_url">Deploy Gemini with Workspace Data Sources and Model Armor</a></li>
+                <li><a href="https://www.credly.com/badges/891f804e-105e-4238-9e3d-af39651fd0ea/public_url">Accelerate Development with Antigravity</a></li>
+                <li><a href="https://www.credly.com/badges/8c6972fe-5a06-4ee5-af34-3e4aacbf34ca/public_url">Connect Agents and MCP Servers to Gemini</a></li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <div class="job-pair">
+          <article class="job" id="iiit" aria-labelledby="job2-title">
+            <h3 id="job2-title">Research Intern</h3>
+            <p class="job__org">IIIT Bhagalpur, Bihar</p>
+            <p class="job__date">6-week summer internship</p>
+            <p>Topic: <i>Sentiment Analysis of Social Media Using Machine Learning Approaches.</i></p>
+            <p>Supervised by Dr. Om Prakash Singh, Assistant Professor, Department of CSE.</p>
+          </article>
+          <article class="job" id="ting" aria-labelledby="job3-title">
+            <h3 id="job3-title">Frontend Developer Intern</h3>
+            <p class="job__org">Ting Works LLP · Fort, Mumbai</p>
+            <p class="job__date"><time datetime="2025-06">June 2025</time> to <time datetime="2025-07">July 2025</time></p>
+            <ul>
+              <li>Designed responsive web applications with HTML, CSS and JavaScript that behave the same across devices and browsers.</li>
+              <li>Improved UI/UX, accessibility and components, and fixed performance issues.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== JOURNEY ============================== -->
+    <section class="section journey" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="journey-title">Journey</h2>
+          <p>I’m from Darbhanga, Bihar. This is where study and work have taken me so far.</p>
+        </header>
+        <div class="route" id="route">
+          <svg class="route__svg" id="route-svg" aria-hidden="true"><path class="route__ghost"/><path class="route__line"/></svg>
+          <ol class="route__stops">
+            <li class="stop">
+              <span class="stop__dot" aria-hidden="true"></span>
+              <h3>Munger</h3>
+              <p class="stop__what">College: B.Tech in Computer Science and Engineering (AI), Government Engineering College, Munger</p>
+              <p class="stop__when">2023 to 2027</p>
+            </li>
+            <li class="stop">
+              <span class="stop__dot" aria-hidden="true"></span>
+              <h3>Mumbai</h3>
+              <p class="stop__what">Frontend Developer Intern at Ting Works LLP, Fort</p>
+              <p class="stop__when">June 2025 to July 2025</p>
+            </li>
+            <li class="stop">
+              <span class="stop__dot" aria-hidden="true"></span>
+              <h3>Bhagalpur</h3>
+              <p class="stop__what">Research Intern at IIIT Bhagalpur: sentiment analysis of social media</p>
+              <p class="stop__when">6-week summer internship</p>
+            </li>
+            <li class="stop">
+              <span class="stop__dot" aria-hidden="true"></span>
+              <h3>Mumbai</h3>
+              <p class="stop__what">Generative AI Intern at Wohlig Transformations, Sion</p>
+              <p class="stop__when">26 October 2026 to 26 December 2026</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== RÉSUMÉ NOTEBOOK ============================== -->
+    <section class="section resume" id="resume" aria-labelledby="resume-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="resume-title">Résumé notebook</h2>
+          <p class="no-js-only">Everything from my résumé, page by page.</p>
+          <p class="js-only">Turn the pages with the buttons, the arrow keys or a swipe.</p>
+        </header>
+
+        <div class="notebook" id="notebook" tabindex="-1" aria-roledescription="notebook" aria-label="Résumé notebook">
+          <div class="nb-source">
+            <article class="nb-page" data-title="About">
+              <h3>About</h3>
+              <p class="nb-name">Er. Hariom Kumar Ray</p>
+              <p>From Darbhanga, Bihar. Studying in Munger, Bihar.</p>
+              <p>Computer Science and Engineering (Artificial Intelligence) undergraduate with hands-on experience in Generative AI, LLMs, RAG, AI agents, machine learning and NLP. Looking for opportunities to develop practical AI solutions for real-world problems.</p>
+              <blockquote>“I want to build meaningful technology products and eventually start my own company.”</blockquote>
+              <p class="nb-tagline">Building with Technology. Thinking Beyond Boundaries.</p>
+            </article>
+            <article class="nb-page" data-title="Education">
+              <h3>Education</h3>
+              <p class="nb-strong">B.Tech, Computer Science and Engineering (Artificial Intelligence)</p>
+              <p>Government Engineering College, Munger</p>
+              <p class="nb-meta">2023 to 2027 · currently in 7th semester</p>
+              <h4>Core subjects</h4>
+              <p>Data Structures and Algorithms, DBMS, Operating Systems, Computer Networks, OOP</p>
+            </article>
+            <article class="nb-page" data-title="Experience">
+              <h3>Experience</h3>
+              <p class="nb-strong">Generative AI Intern, Wohlig Transformations</p>
+              <p class="nb-meta">Sion, Mumbai · 26 Oct 2026 to 26 Dec 2026</p>
+              <p>RAG, AI agents, prompt engineering, ADK, MCP and A2A. Main project: AI Resume Interview Agent.</p>
+              <p class="nb-strong">Research Intern, IIIT Bhagalpur</p>
+              <p class="nb-meta">6-week summer internship</p>
+              <p>Sentiment Analysis of Social Media Using Machine Learning Approaches.</p>
+              <p class="nb-strong">Frontend Developer Intern, Ting Works LLP</p>
+              <p class="nb-meta">Fort, Mumbai · June 2025 to July 2025</p>
+              <p>Responsive web apps with HTML, CSS and JavaScript.</p>
+            </article>
+            <article class="nb-page" data-title="Skills">
+              <h3>Skills</h3>
+              <h4>Generative AI</h4>
+              <p>Gemini API, prompt engineering (zero-shot, few-shot, chain-of-thought, prompt chaining, meta-prompting), RAG, function calling, structured output with Pydantic, AI agents, Agent Development Kit (ADK), Model Context Protocol (MCP), Agent-to-Agent (A2A), LLM and agent evaluation, Model Armor</p>
+              <h4>ML and NLP</h4>
+              <p>Machine learning, deep learning, NLP, TensorFlow, Scikit-learn, Pandas, NumPy, Matplotlib, Seaborn, EDA, feature engineering, model evaluation</p>
+              <h4>Languages</h4>
+              <p>Python, C, C++, JavaScript, HTML, CSS, SQL (MySQL)</p>
+              <h4>Cloud and tools</h4>
+              <p>Google Cloud, Vertex AI Vector Search, Google Colab, Gradio, PyMuPDF, Git, GitHub, VS Code, Jupyter Notebook</p>
+              <h4>Also worked with</h4>
+              <p>Node.js, Zod, @google/genai, Antigravity</p>
+            </article>
+            <article class="nb-page" data-title="Certifications">
+              <h3>Certifications</h3>
+              <ul>
+                <li>Cisco Networking Academy Certification</li>
+                <li>Codec Technology Web Development Certification</li>
+                <li>Introduction to Internet of Things (Elite), NPTEL, IIT Kharagpur</li>
+                <li>Soft Skills, NPTEL, IIT Roorkee</li>
+                <li>iHub Certification, iHub, IIIT</li>
+              </ul>
+              <h4>Google Cloud skill badges</h4>
+              <ul class="nb-badges">
+                <li><a href="https://www.credly.com/badges/f99d2f63-8fdb-4339-b970-b9fdd4ecff84/public_url">Serve and Query Authenticated A2A Agents with ADK</a></li>
+                <li><a href="https://www.credly.com/badges/91cbc3d9-cc50-4f25-8c9e-7c3d3d68ed79/public_url">Govern Agent Access with Gemini Platform</a></li>
+                <li><a href="https://www.credly.com/badges/05ed531d-8a9b-4819-9d90-8e88470e6fc7/public_url">Evaluate and Improve Agent Development Kit Agents</a></li>
+                <li><a href="https://www.credly.com/badges/d279a209-e27a-4c67-aa3c-a935dd93c5ba/public_url">Deploy Gemini with Workspace Data Sources and Model Armor</a></li>
+                <li><a href="https://www.credly.com/badges/891f804e-105e-4238-9e3d-af39651fd0ea/public_url">Accelerate Development with Antigravity</a></li>
+                <li><a href="https://www.credly.com/badges/8c6972fe-5a06-4ee5-af34-3e4aacbf34ca/public_url">Connect Agents and MCP Servers to Gemini</a></li>
+              </ul>
+            </article>
+            <article class="nb-page" data-title="Contact">
+              <h3>Contact</h3>
+              <p>Email is the quickest way to reach me.</p>
+              <p class="nb-strong"><a href="mailto:hariom995522@gmail.com">hariom995522@gmail.com</a></p>
+              <ul>
+                <li><a href="https://www.linkedin.com/in/hariom-kumar-ray-604155287/">LinkedIn</a></li>
+                <li><a href="https://github.com/hariomkumar4572">GitHub</a></li>
+                <li><a href="https://www.instagram.com/00.hariom_">Instagram</a></li>
+                <li><a href="https://x.com/hariomr36901853">X</a></li>
+                <li><a href="https://www.facebook.com/share/1D9sGregto/">Facebook</a></li>
+              </ul>
+              <p class="nb-tagline">Open to AI/ML and Generative AI roles and internships.</p>
+            </article>
           </div>
         </div>
 
-        <div
-          style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap"
-        >
-          <button
-            class="btn btn-primary"
-            onclick="
-              alert(
-                'Project files are stored locally in the workspace under mushibat-healthcare.',
-              )
-            "
-            style="padding: 10px 20px; font-size: 0.9rem"
-          >
-            Launch System Demo
-          </button>
-          <button
-            class="btn btn-secondary"
-            onclick="document.getElementById('closeModalBtn').click()"
-            style="padding: 10px 20px; font-size: 0.9rem"
-          >
-            Close Overview
-          </button>
+        <!-- "Download résumé" stays hidden because assets/resume.pdf does not exist yet.
+             After adding assets/resume.pdf, delete the word hidden on the next line. -->
+        <p class="nb-download" id="nb-download" hidden>
+          <a class="btn btn--line" href="assets/resume.pdf" download>Download résumé (PDF)</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== TOKEN RUSH ============================== -->
+    <section class="section game" id="game" aria-labelledby="game-title">
+      <div class="wrap game__grid">
+        <header class="section__head game__head">
+          <h2 id="game-title">Token Rush</h2>
+          <p>A small game inspired by Mushibat Healthcare. Patients arrive with tokens. Send each one to the right doctor before the waiting room fills, and always see emergencies first.</p>
+          <details class="howto" open>
+            <summary>How to play</summary>
+            <ul>
+              <li><b>Pick a patient</b> by tapping or clicking a token, or with <kbd>←</kbd> <kbd>→</kbd>. The next patient is picked for you, emergencies first.</li>
+              <li><b>Send them</b> by tapping a doctor’s door, or with <kbd>1</kbd> to <kbd>4</kbd>.</li>
+              <li>A wrong doctor, a skipped emergency, an emergency left waiting too long or a full waiting room each cost one of your 3 lives.</li>
+              <li><kbd>P</kbd> or <kbd>Space</kbd> pauses, <kbd>R</kbd> restarts. Sound is off until you turn it on.</li>
+            </ul>
+          </details>
+        </header>
+
+        <div class="monitor">
+          <div class="monitor__screen" id="game-screen">
+            <canvas id="game-canvas" aria-label="Token Rush: waiting room with patient tokens above and doctors' doors below" role="img"></canvas>
+            <div class="game-overlay" id="game-overlay">
+              <p class="game-overlay__title" id="game-overlay-title">Token Rush</p>
+              <p class="game-overlay__text" id="game-overlay-text">The clinic opens when you are ready.</p>
+              <button class="btn btn--primary js-only" type="button" id="game-start">Start the shift</button>
+              <noscript><p class="game-overlay__text">The game needs JavaScript.</p></noscript>
+            </div>
+          </div>
+          <div class="monitor__chin">
+            <dl class="hud" aria-label="Score">
+              <div><dt>Score</dt><dd id="hud-score">0</dd></div>
+              <div><dt>Lives</dt><dd id="hud-lives">3</dd></div>
+              <div><dt>Level</dt><dd id="hud-level">1</dd></div>
+              <div><dt>Best</dt><dd id="hud-best">0</dd></div>
+            </dl>
+            <div class="game-btns js-only">
+              <button class="btn btn--small btn--line" type="button" id="game-pause" disabled>Pause</button>
+              <button class="btn btn--small btn--line" type="button" id="game-restart" disabled>Restart</button>
+              <button class="btn btn--small btn--line" type="button" id="game-sound" aria-pressed="false">Sound</button>
+            </div>
+          </div>
+          <p class="sr-only" id="game-live" aria-live="polite"></p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Scripts -->
-    <script src="js/main.js"></script>
-  </body>
+    <!-- ============================== CONTACT DESK ============================== -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="contact-title">Contact</h2>
+          <p>Email is the quickest way to reach me. <span class="js-only">Things on the desk can be moved around: drag them, or focus the photo or the card and use the arrow keys.</span></p>
+        </header>
+
+        <div class="contact__grid">
+          <div class="cdesk" id="cdesk">
+            <figure class="cdesk__item polaroid" data-drag tabindex="0" aria-label="Photo of Hariom, movable">
+              <img src="assets/profile-480.jpg" width="480" height="480" loading="lazy" decoding="async"
+                   alt="Hariom Kumar Ray in a black blazer and white shirt">
+              <figcaption>Er. Hariom Kumar Ray</figcaption>
+            </figure>
+            <div class="cdesk__item vcard" data-drag tabindex="0" aria-label="Visiting card, movable">
+              <p class="vcard__name">Er. Hariom Kumar Ray</p>
+              <p class="vcard__role">CSE (AI) undergraduate · GEC Munger</p>
+              <p class="vcard__mail">hariom995522@gmail.com</p>
+              <p class="vcard__line">Building with Technology. Thinking Beyond Boundaries.</p>
+            </div>
+            <a class="cdesk__item stamp stamp--a" data-drag href="https://www.linkedin.com/in/hariom-kumar-ray-604155287/"><span>LinkedIn</span></a>
+            <a class="cdesk__item stamp stamp--b" data-drag href="https://github.com/hariomkumar4572"><span>GitHub</span></a>
+            <a class="cdesk__item stamp stamp--c" data-drag href="https://www.instagram.com/00.hariom_"><span>Instagram</span></a>
+            <a class="cdesk__item stamp stamp--d" data-drag href="https://x.com/hariomr36901853"><span>X</span></a>
+            <a class="cdesk__item stamp stamp--e" data-drag href="https://www.facebook.com/share/1D9sGregto/"><span>Facebook</span></a>
+          </div>
+
+          <div class="contact__list">
+            <h3>Every link, in a plain list</h3>
+            <ul class="links">
+              <li><span>Email</span><a href="mailto:hariom995522@gmail.com">hariom995522@gmail.com</a></li>
+              <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/hariom-kumar-ray-604155287/">hariom-kumar-ray-604155287</a></li>
+              <li><span>GitHub</span><a href="https://github.com/hariomkumar4572">hariomkumar4572</a></li>
+              <li><span>Instagram</span><a href="https://www.instagram.com/00.hariom_">@00.hariom_</a></li>
+              <li><span>X</span><a href="https://x.com/hariomr36901853">@hariomr36901853</a></li>
+              <li><span>Facebook</span><a href="https://www.facebook.com/share/1D9sGregto/">Hariom Ray</a></li>
+            </ul>
+            <div class="copy js-only">
+              <button class="btn btn--primary" type="button" id="copy-email" aria-label="Copy email address">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg>Copy email
+              </button>
+              <span class="copy__tip" id="copy-tip" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <p class="site-foot__line">Building with Technology. Thinking Beyond Boundaries.</p>
+      <p>© 2026 Er. Hariom Kumar Ray · Darbhanga and Munger, Bihar</p>
+      <p><a href="#top">Back to the desk</a></p>
+    </div>
+  </footer>
+
+  <!-- Guided tour (never starts by itself) -->
+  <div class="tour" id="tour" role="region" aria-label="Guided tour" hidden>
+    <div class="tour__bar"><span id="tour-bar"></span></div>
+    <p class="tour__step" id="tour-step"></p>
+    <p class="tour__cap" id="tour-cap" aria-live="polite"></p>
+    <div class="tour__btns">
+      <button type="button" class="tour__btn" id="tour-prev" aria-label="Previous stop"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button type="button" class="tour__btn tour__btn--main" id="tour-play"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button>
+      <button type="button" class="tour__btn" id="tour-next" aria-label="Next stop"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button type="button" class="tour__btn" id="tour-close" aria-label="Close the tour"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+
+  <!-- Icons (drawn for this site) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-lamp" viewBox="0 0 32 32"><path d="M9 4h10l5 9H4z" fill="#F2A21B"/><path d="M14 13v12M8 28h12" stroke="#DCE7E3" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="14" cy="15.5" r="2.2" fill="#F2A21B" opacity=".55"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 17a3 3 0 0 1 3-3h11M9 4v10" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7v10" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v18M4 12h16" stroke="currentColor" stroke-width="2"/><path d="M6 17c2-1.4 4-1.4 6 0s4 1.4 6 0" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17h6M10 20.5h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+</body>
 </html>

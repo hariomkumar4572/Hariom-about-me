@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en-IN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <title>ApnaGo · Smart bus transportation app · Hariom Kumar Ray</title>
+  <meta name="description" content="ApnaGo: a React Native and Expo passenger app with a Node.js, Express and SQLite API for buses in Darbhanga, Bihar. OTP sign-in, bus search, maps, bus rental booking, signed QR tickets, SOS, wallet, an admin console and an AI assistant.">
+  <meta name="author" content="Er. Hariom Kumar Ray">
+  <link rel="canonical" href="https://er-hariom.netlify.app/projects/apnago.html">
+  <meta name="theme-color" content="#0E2F33">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Er. Hariom Kumar Ray">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://er-hariom.netlify.app/projects/apnago.html">
+  <meta property="og:title" content="ApnaGo · Smart bus transportation app · Hariom Kumar Ray">
+  <meta property="og:description" content="ApnaGo: a React Native and Expo passenger app with a Node.js, Express and SQLite API for buses in Darbhanga, Bihar. OTP sign-in, bus search, maps, bus rental booking, signed QR tickets, SOS, wallet, an admin console and an AI assistant.">
+  <meta property="og:image" content="https://er-hariom.netlify.app/assets/projects/apnago/og-apnago.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three ApnaGo app screens: home, bus booking and profile card.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ApnaGo · Smart bus transportation app · Hariom Kumar Ray">
+  <meta name="twitter:description" content="ApnaGo: a React Native and Expo passenger app with a Node.js, Express and SQLite API for buses in Darbhanga, Bihar. OTP sign-in, bus search, maps, bus rental booking, signed QR tickets, SOS, wallet, an admin console and an AI assistant.">
+  <meta name="twitter:image" content="https://er-hariom.netlify.app/assets/projects/apnago/og-apnago.jpg">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/case.css">
+  <script type="module" src="../js/case.js"></script>
+  <link rel="preload" as="image" href="../assets/projects/apnago/ph-home.webp" fetchpriority="high">
+</head>
+<body class="case">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-lamp"/></svg>
+        <span>Hariom Kumar Ray</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <button class="site-nav__toggle" type="button" popovertarget="site-menu">Menu</button>
+        <ul class="site-nav__list" id="site-menu" popover>
+          <li><a href="../index.html#work">Projects</a></li>
+          <li><a href="echoai.html">EchoAI</a></li>
+          <li><a href="apnago.html">ApnaGo</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#resume">Résumé</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <ol class="crumbs"><li><a href="../index.html">Home</a></li><li><a href="../index.html#work">Projects</a></li><li aria-current="page">ApnaGo</li></ol>
+        <div class="case-hero__grid">
+          <div>
+            <p class="case-kicker">Mobile app · Full stack · Node.js API</p>
+            <h1 id="case-title">ApnaGo</h1>
+            <p class="case-hero__full">Smart Bus Transportation Application</p>
+            <p class="case-lede">“Darbhanga ki smart bus sawari.” A passenger app to find and plan bus journeys, book a bus, carry a signed QR profile card, call for help, and ask an assistant in local languages. A React Native app talks to a Node.js and Express API, and an admin web console runs the operations side.</p>
+            <dl class="case-meta">
+              <div><dt>Platform</dt><dd>Android and iOS (Expo)</dd></div>
+              <div><dt>Scope</dt><dd>Darbhanga, Bihar</dd></div>
+              <div><dt>Status</dt><dd>Working prototype on demo data</dd></div>
+            </dl>
+            <div class="case-actions">
+              <a class="btn btn--primary" href="#gallery">See the screens</a>
+              <a class="btn btn--line" href="#architecture">How it is built</a>
+            </div>
+          </div>
+          <figure class="case-hero__visual">
+            <div class="case-hero__phones">
+              <div class="device device--phone tilt tilt--left"><img src="../assets/projects/apnago/ph-city-bus-sm.webp" alt="City Bus screen: a From and To search card with a Search for Bus button." width="320" height="693"></div>
+              <div class="device device--phone"><img src="../assets/projects/apnago/ph-home.webp" alt="ApnaGo home screen: district picker, bus search, ApnaGo Pay offer and cards for ApnaGo Bus, City Bus and the ApnaGo Card." width="600" height="1298" fetchpriority="high"></div>
+              <div class="device device--phone tilt"><img src="../assets/projects/apnago/ph-profile-card-sm.webp" alt="My Profile Card screen with a verified-ID card for a demo passenger and a signed QR code." width="320" height="693"></div>
+            </div>
+            <figcaption>Real screens from the app, running against the local development server with a demo passenger account.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+  <nav class="case-nav" aria-label="On this page">
+    <div class="wrap"><ul><li><a href="#overview">Overview</a></li><li><a href="#modules">Modules</a></li><li><a href="#features">Features</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#stack">Technology</a></li><li><a href="#implementation">Implementation</a></li><li><a href="#challenges">Challenges</a></li></ul></div>
+  </nav>
+
+    <section class="case-sec" id="overview" aria-labelledby="ov-title">
+      <div class="wrap split">
+        <div class="case-sec__head">
+          <h2 id="ov-title">Overview</h2>
+          <p>A smart public transport app for Darbhanga, Bihar: one place to find a bus, plan a trip, book a bus for a group and pay, in English or Hindi.</p>
+        </div>
+        <div class="prose">
+          <p>ApnaGo brings that into one app. A passenger signs in with an OTP, searches journeys between any two stops, explores routes on a map, requests a bus for a trip, and keeps a wallet, a travel card and passes in one place.</p>
+          <p>The project is built <strong>honesty-first</strong>. Route data that is not yet verified with the operator is labelled DEMO, and the app never shows a time or fare for it. External services such as SMS, Google sign-in, payments and the AI model run in a clearly labelled development mode until real keys are added.</p>
+          <ul class="ticks">
+            <li>~50 app screens</li><li>28 database tables</li><li>4 user roles</li><li>English and Hindi</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sec case-sec--deep" id="modules" aria-labelledby="mod-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="mod-title">Four roles, four modules</h2>
+          <p>Passenger and admin have full interfaces. Driver and conductor are served by device APIs; their own apps are the next step.</p>
+        </div>
+        <ol class="spec">
+          <li><span class="spec__no">P</span><span class="spec__name">Passenger <span class="chip chip--done">Mobile app</span></span><span class="spec__body">The React Native app: sign-in, home dashboard, search and trip planning, maps, bus rental booking, request history, QR profile card, wallet, travel card, passes, notifications, support, SOS and the Apna AI assistant.</span></li>
+          <li><span class="spec__no">A</span><span class="spec__name">Admin <span class="chip chip--done">Web console</span></span><span class="spec__body">A web console served by the backend and unlocked with an admin key. It approves wallet top-ups, confirms or rejects bus rentals with a price, manages the rental fleet, registers GPS vehicles and their device tokens, and switches districts live.</span></li>
+          <li><span class="spec__no">D</span><span class="spec__name">Driver <span class="chip chip--none">API only · no app yet</span></span><span class="spec__body">Device-authenticated endpoints to start a trip, send GPS pings and end the trip. Stale, future-dated or inaccurate fixes are rejected. There is no driver app yet, so no bus is sharing live GPS.</span></li>
+          <li><span class="spec__no">C</span><span class="spec__name">Conductor <span class="chip chip--none">API only · no app yet</span></span><span class="spec__body">Endpoints to charge a fare to an ApnaGo travel card and to verify signed QR tickets and profile cards. A scanning app is not built yet.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-sec" id="features" aria-labelledby="feat-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="feat-title">Passenger features</h2>
+          <p>Each feature with what actually works today, checked against the code.</p>
+        </div>
+        <ol class="spec">
+          <li><span class="spec__no">01</span><span class="spec__name">OTP login and verification <span class="chip chip--built">Built · demo SMS</span></span><span class="spec__body">6-digit codes created and checked on the server: stored hashed, 5-minute expiry, 30-second resend cooldown, attempt and hourly limits. Twilio delivery is coded but not configured, so in development the code appears in a labelled demo card.</span></li>
+          <li><span class="spec__no">02</span><span class="spec__name">Dashboard <span class="chip chip--built">Built</span></span><span class="spec__body">Home with a district picker (38 Bihar districts; Darbhanga is live), bus search and shortcuts, plus an animated tab bar with the Apna AI button in the centre.</span></li>
+          <li><span class="spec__no">03</span><span class="spec__name">Bus search and trip planning <span class="chip chip--ui">Built · demo routes</span></span><span class="spec__body">Finds journeys between any two stops in either direction, nearby stops and multi-step plans. Today it runs on two demo routes around Darbhanga, so it never shows timings or fares.</span></li>
+          <li><span class="spec__no">04</span><span class="spec__name">Interactive map <span class="chip chip--built">Built</span></span><span class="spec__body">Leaflet with OpenStreetMap tiles inside the app: a Bihar map of 38 districts and a city map with route lines and stop pins. Road routing goes through a cached proxy limited to Bihar.</span></li>
+          <li><span class="spec__no">05</span><span class="spec__name">Booking <span class="chip chip--ui">Rental live · tickets not live</span></span><span class="spec__body">“Book a Bus” works end to end: the request, a double-booking check, admin confirmation with a price, and a notification. City, premium and tour ticket booking is built in the backend and tested with fixture data, but stays off until fares are verified.</span></li>
+          <li><span class="spec__no">06</span><span class="spec__name">QR ticket interface <span class="chip chip--built">Built · no scanner</span></span><span class="spec__body">Tickets, passes and the profile card carry an HMAC-signed QR code, and the server can verify it. No scanning app exists yet.</span></li>
+          <li><span class="spec__no">07</span><span class="spec__name">SOS emergency <span class="chip chip--built">Built · on device</span></span><span class="spec__body">One tap calls 112, sends your GPS location to a saved contact through the SMS app, and offers quick dial for 108, 112 and 1091. There are no server-side alerts.</span></li>
+          <li><span class="spec__no">08</span><span class="spec__name">Profile management <span class="chip chip--built">Built</span></span><span class="spec__body">Edit details, upload a photo (file type checked by its bytes, 5 MB limit), change phone or email with OTP, change password, sign out everywhere, delete the account, and a flip-card Profile Card.</span></li>
+          <li><span class="spec__no">09</span><span class="spec__name">Notifications <span class="chip chip--built">Built · in-app</span></span><span class="spec__body">An in-app list written on bookings, refunds, passes and top-ups, plus local weekly bus reminders. No remote push yet.</span></li>
+          <li><span class="spec__no">10</span><span class="spec__name">Customer support <span class="chip chip--built">Built · form and FAQ</span></span><span class="spec__body">Pick a category and send a ticket to the backend, or read the FAQs. Replying from an agent side is not built yet.</span></li>
+          <li><span class="spec__no">11</span><span class="spec__name">Bus passes <span class="chip chip--ui">Built · no passes on sale</span></span><span class="spec__body">Buy a pass from the wallet and see your passes with their QR. The flow is tested, but no pass products have been added yet.</span></li>
+          <li><span class="spec__no">12</span><span class="spec__name">Wallet and payments <span class="chip chip--wip">Test mode</span></span><span class="spec__body">Wallet, top-ups and an ApnaGo travel card. Razorpay and UPI flows are coded; only simulated test top-ups have been used, and the app labels them TEST MODE.</span></li>
+          <li><span class="spec__no">13</span><span class="spec__name">Apna AI assistant <span class="chip chip--wip">Built · not switched on</span></span><span class="spec__body">Answers in 8 languages, including Maithili and Bhojpuri, using 7 typed tools that query ApnaGo’s own database so it cannot invent routes or fares. It needs an API key that is not set, so the app says “Not set up yet”.</span></li>
+          <li><span class="spec__no">14</span><span class="spec__name">Google sign-in <span class="chip chip--none">Coded · not configured</span></span><span class="spec__body">The sign-in flow and server-side token check exist, but no Google client ID is set, so the server refuses it for now.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-sec case-sec--deep" id="architecture" aria-labelledby="arch-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="arch-title">Architecture</h2>
+          <p>One REST API serves the mobile app, the admin console and future bus devices. Dashed boxes are parts without their own app yet.</p>
+        </div>
+        <div class="arch">
+          <div class="arch__lane"><p class="arch__name">Clients</p><div class="arch__nodes">
+            <div class="arch__node arch__node--key"><b>Passenger app</b><span>React Native · Expo Router</span></div>
+            <div class="arch__node"><b>Admin console</b><span>Web · admin key</span></div>
+            <div class="arch__node arch__node--wip"><b>Driver / conductor</b><span>Device token · API only</span></div>
+          </div></div>
+          <div class="arch__lane"><p class="arch__name">API</p><div class="arch__nodes">
+            <div class="arch__node"><b>Express 5</b><span>Helmet, CORS, rate limits</span></div>
+            <div class="arch__node"><b>Zod validation</b><span>Every request body</span></div>
+            <div class="arch__node arch__node--key"><b>JWT auth</b><span>15-min access, rotating refresh</span></div>
+          </div></div>
+          <div class="arch__lane"><p class="arch__name">Services</p><div class="arch__nodes">
+            <div class="arch__node"><b>Transit and search</b><span>Routes, stops, plans</span></div>
+            <div class="arch__node"><b>Commerce</b><span>Wallet, tickets, passes, cards</span></div>
+            <div class="arch__node"><b>Rentals and tracking</b><span>Bookings, GPS pings</span></div>
+            <div class="arch__node"><b>Apna AI</b><span>Tool use over the DB</span></div>
+          </div></div>
+          <div class="arch__lane"><p class="arch__name">Data</p><div class="arch__nodes">
+            <div class="arch__node arch__node--key"><b>SQLite</b><span>node:sqlite · WAL · 28 tables</span></div>
+            <div class="arch__node"><b>Maps</b><span>Leaflet · OSM · OSRM proxy</span></div>
+            <div class="arch__node arch__node--wip"><b>Providers</b><span>SMS, email, Google, Razorpay, Claude</span></div>
+          </div></div>
+        </div>
+        <div class="grid-2" style="margin-top: clamp(2.5rem, 5vw, 4rem)">
+          <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/apnago/fig-architecture.webp" data-full="../assets/projects/apnago/fig-architecture.webp" data-cap="System architecture from the project report. External services are optional; without keys the server runs in a labelled development mode."><img src="../assets/projects/apnago/fig-architecture.webp" alt="System architecture diagram: passenger app, admin console and GPS devices connect to the Express backend, which uses SQLite and optional external services." width="1500" height="941" loading="lazy"></a></div>
+            <figcaption><b>System architecture</b> from the project report. External services are optional; without keys the server runs in a labelled development mode.</figcaption>
+          </figure>
+          <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/apnago/fig-seq-otp.webp" data-full="../assets/projects/apnago/fig-seq-otp.webp" data-cap="OTP login and token refresh, step by step."><img src="../assets/projects/apnago/fig-seq-otp.webp" alt="Sequence diagram of OTP login and token refresh between the app, the auth API, SQLite and the SMS provider." width="1500" height="1012" loading="lazy"></a></div>
+            <figcaption><b>OTP login and token refresh</b>, step by step.</figcaption>
+          </figure>
+        </div>
+        <div style="margin-top: clamp(1.5rem, 3vw, 2rem)">
+          <figure class="paper-fig">
+            <div class="paper-fig__sheet"><a class="zoomable" href="../assets/projects/apnago/fig-er-core.webp" data-full="../assets/projects/apnago/fig-er-core.webp" data-cap="Core data model: users, sessions, routes and stops, tickets, passes, wallet and rentals."><img src="../assets/projects/apnago/fig-er-core.webp" alt="Entity-relationship diagram of the core tables: users, sessions, cities, stops, routes, tickets, passes, wallet and rentals." width="1500" height="938" loading="lazy"></a></div>
+            <figcaption><b>Core data model</b>: users, sessions, routes and stops, tickets, passes, wallet and rentals.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sec" id="gallery" aria-labelledby="gal-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="gal-title">Gallery</h2>
+          <p>Real screens from the app and the admin console. DEMO and TEST MODE labels are part of the app. Select a screen to enlarge it.</p>
+        </div>
+        <div class="gallery-group">
+          <h3>Sign in <small>OTP, Google and email</small></h3>
+          <ul class="gallery gallery--phones">
+            <li><a class="shot" href="../assets/projects/apnago/ph-onboarding.webp" data-full="../assets/projects/apnago/ph-onboarding.webp" data-cap="Onboarding. First-run introduction." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-onboarding-sm.webp" alt="Onboarding screen: Find and track your bus." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Onboarding</b>First-run introduction.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-login.webp" data-full="../assets/projects/apnago/ph-login.webp" data-cap="Login. Demo OTP mode is clearly labelled." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-login-sm.webp" alt="Login screen with a mobile number field, a Demo OTP mode notice and Google and email buttons." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Login</b>Demo OTP mode is clearly labelled.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-otp.webp" data-full="../assets/projects/apnago/ph-otp.webp" data-cap="Verify OTP. Development shows the code on screen; no SMS is sent." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-otp-sm.webp" alt="Verification code screen showing a development-only demo code and six code boxes." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Verify OTP</b>Development shows the code on screen; no SMS is sent.</span>
+            </a></li>
+          </ul>
+        </div>
+        <div class="gallery-group">
+          <h3>Find and plan</h3>
+          <ul class="gallery gallery--phones">
+            <li><a class="shot" href="../assets/projects/apnago/ph-home.webp" data-full="../assets/projects/apnago/ph-home.webp" data-cap="Home. District picker, search and services." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-home-sm.webp" alt="Home screen with district picker, search and service cards." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Home</b>District picker, search and services.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-city-bus.webp" data-full="../assets/projects/apnago/ph-city-bus.webp" data-cap="City Bus. Search between any two stops." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-city-bus-sm.webp" alt="City Bus screen with From and To fields." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>City Bus</b>Search between any two stops.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-booking.webp" data-full="../assets/projects/apnago/ph-booking.webp" data-cap="Bookings and travel. Bihar travel map and request history." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-booking-sm.webp" alt="My Bookings and Travel screen with a Bihar travel map card and request history." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Bookings and travel</b>Bihar travel map and request history.</span>
+            </a></li>
+          </ul>
+        </div>
+        <div class="gallery-group">
+          <h3>Book a bus <small>rental requests, confirmed by the admin</small></h3>
+          <ul class="gallery gallery--phones">
+            <li><a class="shot" href="../assets/projects/apnago/ph-rental-fleet.webp" data-full="../assets/projects/apnago/ph-rental-fleet.webp" data-cap="Available buses. Fleet marked DEMO DATA until the operator adds real buses." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-rental-fleet-sm.webp" alt="Available buses screen with a demo-data notice and bus cards." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Available buses</b>Fleet marked DEMO DATA until the operator adds real buses.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-rental-form.webp" data-full="../assets/projects/apnago/ph-rental-form.webp" data-cap="Booking details. Trip and contact details." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-rental-form-sm.webp" alt="Booking details form with name, mobile, trip type and pickup fields." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Booking details</b>Trip and contact details.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-rental-status.webp" data-full="../assets/projects/apnago/ph-rental-status.webp" data-cap="Booking confirmed. Confirmed by the operator; in-app payment is not built yet." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-rental-status-sm.webp" alt="Bus booking status screen showing a confirmed booking and a price." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Booking confirmed</b>Confirmed by the operator; in-app payment is not built yet.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-history.webp" data-full="../assets/projects/apnago/ph-history.webp" data-cap="Request history. Pending and confirmed requests." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-history-sm.webp" alt="Request history with pending and confirmed bookings." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Request history</b>Pending and confirmed requests.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-history-past.webp" data-full="../assets/projects/apnago/ph-history-past.webp" data-cap="Past bookings. Cancelled requests keep their reason." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-history-past-sm.webp" alt="Past bookings with a cancelled request and its reason." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Past bookings</b>Cancelled requests keep their reason.</span>
+            </a></li>
+          </ul>
+        </div>
+        <div class="gallery-group">
+          <h3>Account and wallet</h3>
+          <ul class="gallery gallery--phones">
+            <li><a class="shot" href="../assets/projects/apnago/ph-account.webp" data-full="../assets/projects/apnago/ph-account.webp" data-cap="Account. Wallet, travel card, SOS and support." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-account-sm.webp" alt="Account menu with wallet, bookings, travel card, notifications, SOS and customer support." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Account</b>Wallet, travel card, SOS and support.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-profile-card.webp" data-full="../assets/projects/apnago/ph-profile-card.webp" data-cap="Profile card. HMAC-signed QR the server can verify." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-profile-card-sm.webp" alt="Profile card with a signed QR code." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Profile card</b>HMAC-signed QR the server can verify.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-add-money.webp" data-full="../assets/projects/apnago/ph-add-money.webp" data-cap="Add money. UPI options; development uses labelled test payments." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-add-money-sm.webp" alt="Add money screen with Google Pay, PhonePe, Paytm and other UPI options." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Add money</b>UPI options; development uses labelled test payments.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-wallet.webp" data-full="../assets/projects/apnago/ph-wallet.webp" data-cap="Wallet. Balance and transactions, marked TEST MODE." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-wallet-sm.webp" alt="ApnaGo Pay wallet with a test-payments badge and transactions marked test mode." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Wallet</b>Balance and transactions, marked TEST MODE.</span>
+            </a></li>
+          </ul>
+        </div>
+        <div class="gallery-group">
+          <h3>Apna AI <small>not switched on yet</small></h3>
+          <ul class="gallery gallery--phones">
+            <li><a class="shot" href="../assets/projects/apnago/ph-ai-welcome.webp" data-full="../assets/projects/apnago/ph-ai-welcome.webp" data-cap="Welcome. Ask by typing or by voice." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-ai-welcome-sm.webp" alt="Welcome to Apna AI screen describing routes, voice input and local languages." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Welcome</b>Ask by typing or by voice.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-ai-language.webp" data-full="../assets/projects/apnago/ph-ai-language.webp" data-cap="Languages. Eight languages of Bihar." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-ai-language-sm.webp" alt="Language choice screen with Hindi, Maithili, Bhojpuri, Magahi, Angika, Bajjika, Urdu and Surjapuri." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Languages</b>Eight languages of Bihar.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/ph-ai-chat.webp" data-full="../assets/projects/apnago/ph-ai-chat.webp" data-cap="Chat. Shows “Not set up yet” because no API key is configured." data-kind="phone">
+              <span class="shot__img"><img src="../assets/projects/apnago/ph-ai-chat-sm.webp" alt="Apna AI chat screen showing Not set up yet and sample questions in Hindi." width="320" height="693" loading="lazy"></span>
+              <span class="shot__cap"><b>Chat</b>Shows “Not set up yet” because no API key is configured.</span>
+            </a></li>
+          </ul>
+        </div>
+        <div class="gallery-group">
+          <h3>Admin console and maps <small>web</small></h3>
+          <ul class="gallery">
+            <li><a class="shot" href="../assets/projects/apnago/web-admin-rentals.webp" data-full="../assets/projects/apnago/web-admin-rentals.webp" data-cap="Bus rentals. Confirm with a price or reject; the passenger is notified.">
+              <span class="shot__img"><img src="../assets/projects/apnago/web-admin-rentals-sm.webp" alt="Admin console bus rentals tab with a confirmed booking and the fleet table." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Bus rentals</b>Confirm with a price or reject; the passenger is notified.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/web-admin-fleet.webp" data-full="../assets/projects/apnago/web-admin-fleet.webp" data-cap="Fleet. Add, edit or retire rental buses.">
+              <span class="shot__img"><img src="../assets/projects/apnago/web-admin-fleet-sm.webp" alt="Admin fleet table with demo buses and an add-a-bus form." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Fleet</b>Add, edit or retire rental buses.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/web-admin-districts.webp" data-full="../assets/projects/apnago/web-admin-districts.webp" data-cap="Districts. A district goes live only once its routes are imported.">
+              <span class="shot__img"><img src="../assets/projects/apnago/web-admin-districts-sm.webp" alt="Admin districts table with Darbhanga live and the rest coming soon." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Districts</b>A district goes live only once its routes are imported.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/web-admin-topups.webp" data-full="../assets/projects/apnago/web-admin-topups.webp" data-cap="Wallet top-ups. Review manual UPI payments by reference number.">
+              <span class="shot__img"><img src="../assets/projects/apnago/web-admin-topups-sm.webp" alt="Admin wallet top-ups queue, empty." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Wallet top-ups</b>Review manual UPI payments by reference number.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/web-city-map.webp" data-full="../assets/projects/apnago/web-city-map.webp" data-cap="City map. Demo route with stop pins (dashed: approximate). Pins are stops, not live buses. Map © OpenStreetMap contributors.">
+              <span class="shot__img"><img src="../assets/projects/apnago/web-city-map-sm.webp" alt="City map with a dashed route and stop pins around Darbhanga." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>City map</b>Demo route with stop pins (dashed: approximate). Pins are stops, not live buses. Map © OpenStreetMap contributors.</span>
+            </a></li>
+            <li><a class="shot" href="../assets/projects/apnago/web-bihar-map.webp" data-full="../assets/projects/apnago/web-bihar-map.webp" data-cap="Bihar travel map. 38 districts, Darbhanga highlighted. © OpenStreetMap contributors, geoBoundaries.">
+              <span class="shot__img"><img src="../assets/projects/apnago/web-bihar-map-sm.webp" alt="Map of Bihar with district boundaries and Darbhanga highlighted." width="800" height="500" loading="lazy"></span>
+              <span class="shot__cap"><b>Bihar travel map</b>38 districts, Darbhanga highlighted. © OpenStreetMap contributors, geoBoundaries.</span>
+            </a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-sec case-sec--deep" id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <div class="case-sec__head"><h2 id="stack-title">Technology</h2></div>
+        <dl class="stack">
+          <div><dt>Mobile</dt><dd><ul class="tags"><li>React Native 0.88</li><li>Expo SDK 58</li><li>TypeScript</li><li>Expo Router</li><li>Reanimated 4</li><li>Gesture Handler</li><li>SecureStore</li><li>expo-location</li><li>react-native-webview</li><li>QR codes (SVG)</li></ul></dd></div>
+          <div><dt>Backend</dt><dd><ul class="tags"><li>Node.js 22</li><li>Express 5</li><li>Zod 4</li><li>JWT</li><li>bcrypt</li><li>Helmet</li><li>express-rate-limit</li><li>SQLite (node:sqlite)</li></ul></dd></div>
+          <div><dt>Maps</dt><dd><ul class="tags"><li>Leaflet</li><li>OpenStreetMap</li><li>OSRM</li><li>geoBoundaries</li></ul></dd></div>
+          <div><dt>Integrations <small class="muted">(coded, dev mode)</small></dt><dd><ul class="tags"><li>Twilio SMS</li><li>Nodemailer</li><li>Google sign-in</li><li>Razorpay / UPI</li><li>Anthropic Claude</li></ul></dd></div>
+          <div><dt>Tooling</dt><dd><ul class="tags"><li>EAS Build</li><li>node:test</li><li>ESLint</li><li>English and Hindi i18n</li></ul></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="case-sec" id="implementation" aria-labelledby="impl-title">
+      <div class="wrap">
+        <div class="case-sec__head">
+          <h2 id="impl-title">Implementation details</h2>
+          <p>The parts a reviewer would look at first.</p>
+        </div>
+        <ol class="spec">
+          <li><span class="spec__no">01</span><span class="spec__name">Sessions that survive a stolen token</span><span class="spec__body">15-minute JWT access tokens kept in memory; refresh tokens stored only as hashes, rotated on every use. Reusing an old refresh token revokes every session, with a grace path for a reply lost on a bad network.</span></li>
+          <li><span class="spec__no">02</span><span class="spec__name">Validation at the edge</span><span class="spec__body">Every request body is parsed by a Zod schema. The same Zod schemas define the AI assistant’s tool inputs.</span></li>
+          <li><span class="spec__no">03</span><span class="spec__name">Money that adds up</span><span class="spec__body">Wallet debits, seat checks and tickets run in one database transaction. Top-ups are credited once even if a webhook repeats, and the payment webhook checks an HMAC signature over the raw body.</span></li>
+          <li><span class="spec__no">04</span><span class="spec__name">No double bookings</span><span class="spec__body">The rental overlap check runs inside the same transaction that creates the booking.</span></li>
+          <li><span class="spec__no">05</span><span class="spec__name">Maps without leaks</span><span class="spec__body">Leaflet is self-hosted under a strict Content Security Policy that allows only the tile server. The routing proxy accepts only points inside Bihar and caches results.</span></li>
+          <li><span class="spec__no">06</span><span class="spec__name">An assistant that cannot make things up</span><span class="spec__body">Apna AI answers through 7 typed tools that read ApnaGo’s own database, and its instructions forbid inventing routes, times or fares. Requests are rate-limited per user.</span></li>
+          <li><span class="spec__no">07</span><span class="spec__name">A client that copes with bad networks</span><span class="spec__body">Refresh token in SecureStore, a single shared refresh request, bounded timeouts, and sign-out only when the server actually rejects the session.</span></li>
+          <li><span class="spec__no">08</span><span class="spec__name">Tests</span><span class="spec__body">22 backend integration tests (node:test) call a real HTTP server with an in-memory database: OTP login, token rotation, search, tickets, passes, wallet and rentals. The last recorded run passed 19 of 19; three newer map tests have no recorded run yet.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-sec case-sec--deep" id="challenges" aria-labelledby="ch-title">
+      <div class="wrap">
+        <div class="case-sec__head"><h2 id="ch-title">Challenges and how they were handled</h2></div>
+        <div class="challenges">
+          <article class="challenge"><h3>No verified bus data</h3><div><p>Timetables and fares for Darbhanga buses are not published. Instead of guessing, routes carry a data status: demo routes are searchable and labelled, but the server refuses to price them or sell tickets for them.</p></div></article>
+          <article class="challenge"><h3>Paid services without keys</h3><div><p>SMS, email, Google sign-in, payments and the AI model all need accounts. Each one is coded behind a switch: without a key the server runs a labelled development mode, and in production it refuses instead of pretending.</p></div></article>
+          <article class="challenge"><h3>Live tracking without fake buses</h3><div><p>The tracking API accepts GPS only from registered devices and treats a bus as live only if it reported in the last 2 minutes. With no driver app yet, the app says no bus is sharing GPS rather than simulating one.</p></div></article>
+          <article class="challenge"><h3>People who prefer their own language</h3><div><p>The interface is in English and Hindi, and the assistant is designed for eight languages of Bihar, with voice input and spoken answers.</p></div></article>
+        </div>
+        <p class="readout-foot" style="margin-top: 2rem">There is no public repository or live demo yet, so this page has no code or demo link.</p>
+        <a class="case-next" href="echoai.html" style="margin-top: 2.5rem"><span>Next project</span><b>EchoAI, explainable deep learning for echocardiography</b></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <p class="site-foot__line">Building with Technology. Thinking Beyond Boundaries.</p>
+      <p>© 2026 Er. Hariom Kumar Ray · Darbhanga and Munger, Bihar</p>
+      <p><a href="../index.html#work">Back to all projects</a></p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" closedby="any" aria-label="Enlarged image">
+    <div class="lightbox__body">
+      <div class="lightbox__top">
+        <span class="lightbox__count" data-lb-count></span>
+        <form method="dialog"><button class="icon-btn" type="submit" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+      </div>
+      <figure class="lightbox__fig"><img alt=""></figure>
+      <div class="lightbox__cap">
+        <p data-lb-cap></p>
+        <div class="lightbox__nav">
+          <button class="icon-btn" type="button" data-lb-prev aria-label="Previous image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button class="icon-btn" type="button" data-lb-next aria-label="Next image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-lamp" viewBox="0 0 32 32"><path d="M9 4h10l5 9H4z" fill="#F2A21B"/><path d="M14 13v12M8 28h12" stroke="#DCE7E3" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="14" cy="15.5" r="2.2" fill="#F2A21B" opacity=".55"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/></symbol>
+  </svg>
+</body>
+</html>
