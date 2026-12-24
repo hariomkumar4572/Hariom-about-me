@@ -234,7 +234,7 @@ main { counter-reset: chapter; }
 .ch-scroll-hint { display: none; }
 .ch-step__visual { margin: 0; display: grid; justify-items: center; gap: .9rem; }
 .ch-step__visual figcaption { font-size: .92rem; color: var(--mist-soft); text-align: center; max-width: 46ch; }
-.chapter__rail, .chapter__pause { display: none; }
+.chapter__controls, .chapter__rail, .chapter__pause { display: none; }
 
 /* the scope: phantom video in a dark monitor */
 .scope {
@@ -342,83 +342,94 @@ ol.pipeline { --fill: 1; position: relative; display: grid; gap: .65rem; width: 
   .role { min-height: 0; }
 }
 
-/* ---------- scene mode: a sticky stage that changes scene with scroll ---------- */
-@media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-  .js .chapter {
-    width: 100vw; margin-inline: calc(50% - 50vw);
-    background:
-      radial-gradient(60rem 40rem at 75% 50%, color-mix(in srgb, var(--accent, var(--marigold)) 10%, transparent), transparent 70%),
-      linear-gradient(180deg, var(--teal) 0%, #071A1C 12%, #071A1C 88%, var(--teal) 100%);
-  }
-  .js .chapter--echo { --accent: #6FD3A6; }
-  .js .chapter--apna { --accent: #38BDF8; }
-  .js .chapter__track { height: calc(var(--n) * 62svh + 100svh); }
-  .js .chapter__stage {
-    position: sticky; top: var(--head-h); height: calc(100svh - var(--head-h)); overflow: clip;
-    width: min(100% - 2 * var(--gutter), 1180px); margin-inline: auto;
-    display: grid; grid-template-rows: auto 1fr auto; padding-block: 1.6rem 1.2rem;
-  }
-  .js .chapter__mark { margin: 0; }
-  .js .chapter__steps { display: grid; gap: 0; min-height: 0; }
-  .js .ch-step {
-    /* hidden steps stay in the tab order and the accessibility tree; focusing one brings it up (cinema.js) */
-    grid-area: 1 / 1; min-height: 0; opacity: 0; pointer-events: none;
-    transition: opacity .7s ease;
-  }
-  .js .ch-step.is-on { opacity: 1; pointer-events: auto; }
-  .js .ch-step__text > *, .js .ch-step__visual {
-    transition: translate .9s var(--ease-film), filter .9s var(--ease-film), opacity .8s ease, scale 1.1s var(--ease-film);
-  }
-  .js .ch-step:not(.is-on) .ch-step__text > * { translate: 0 40px; filter: blur(6px); opacity: 0; }
-  .js .ch-step.is-past:not(.is-on) .ch-step__text > * { translate: 0 -40px; }
-  .js .ch-step:not(.is-on) .ch-step__visual { scale: .9; translate: 60px 0; filter: blur(10px); opacity: 0; }
-  .js .ch-step.is-past:not(.is-on) .ch-step__visual { translate: -60px 0; scale: 1.06; }
-  .js .ch-step.is-on .ch-step__text > :nth-child(2) { transition-delay: .06s; }
-  .js .ch-step.is-on .ch-step__text > :nth-child(3) { transition-delay: .12s; }
-  .js .ch-step.is-on .ch-step__text > :nth-child(4) { transition-delay: .18s; }
-  .js .ch-step.is-on .ch-step__text > :nth-child(n+5) { transition-delay: .24s; }
-  .js .ch-step.is-on .ch-step__visual { transition-delay: .1s; }
-  .js .ch-step__text > * + * { margin-top: .85rem; }
-  .js .ch-scroll-hint { display: inline-flex; align-items: center; gap: .5rem; color: var(--mist-soft); font-size: .9rem; font-weight: 700; }
-  .js .ch-scroll-hint::before { content: ""; width: 18px; height: 28px; border: 2px solid currentColor; border-radius: 10px; }
+/* ---------- slider: the scenes sit side by side. Swipe, the arrows or the step names move between them,
+   and the page itself scrolls past freely. Without JS the scenes simply stack (above). ---------- */
+@property --wipe { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --fill { syntax: '<number>'; inherits: true; initial-value: 1; }
 
-  /* the visuals fit the stage height */
-  .js .scope, .js .seg-view { width: min(100%, 52svh, 440px); }
-  .js .flip, .js .xai-row { width: min(100%, 50svh, 460px); }
-  .js .device--live { width: auto; height: min(62svh, 620px); aspect-ratio: 600 / 1298; }
+.js .chapter {
+  width: 100vw; margin-inline: calc(50% - 50vw);
+  background:
+    radial-gradient(60rem 40rem at 75% 50%, color-mix(in srgb, var(--accent, var(--marigold)) 10%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--teal) 0%, #071A1C 10%, #071A1C 90%, var(--teal) 100%);
+}
+.js .chapter--echo { --accent: #6FD3A6; }
+.js .chapter--apna { --accent: #38BDF8; }
+.js .chapter__stage {
+  position: relative; width: min(100% - 2 * var(--gutter), 1180px); margin-inline: auto;
+  padding-block: clamp(2.2rem, 5vw, 3.4rem);
+}
+.js .chapter__mark { margin: 0 0 1.4rem; padding-right: 9rem; }
+.js .chapter__steps {
+  display: flex; gap: 0; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 10px;
+}
+.js .chapter__steps::-webkit-scrollbar { display: none; }
+.js .chapter__steps:focus-visible { outline: 2px solid var(--marigold); outline-offset: 6px; }
+.js .ch-step { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding: 4px; }
+.js .ch-step__text > * + * { margin-top: .85rem; }
+.js .ch-scroll-hint { display: inline-flex; align-items: center; gap: .5rem; color: var(--mist-soft); font-size: .9rem; font-weight: 700; }
+.js .ch-scroll-hint::after { content: "\2192"; color: var(--marigold); font-size: 1.1rem; }
+
+/* controls: arrows around the step names, with a progress line above */
+.js .chapter__controls { display: flex; align-items: center; gap: .6rem; margin-top: 1.4rem; padding-top: 1rem; position: relative; }
+.js .chapter__controls::before, .js .chapter__controls::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 1px; }
+.js .chapter__controls::before { background: var(--teal-line); }
+.js .chapter__controls::after { background: var(--marigold); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .5s var(--ease-film); }
+.js .chapter__rail { flex: 1; min-width: 0; display: flex; gap: .3rem; justify-content: center; flex-wrap: wrap; position: relative; }
+.js .chapter__rail button {
+  min-height: 44px; padding: .2rem .85rem; border-radius: 999px; border: 0; background: transparent;
+  color: var(--mist-soft); font-weight: 700; font-size: .88rem; white-space: nowrap;
+}
+.js .chapter__rail button:hover { color: var(--mist); }
+.js .chapter__rail button[aria-current="step"] { color: var(--marigold-ink); background: var(--marigold); }
+.js .chapter__arrow {
+  flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--teal-line); background: rgb(10 36 39 / .6); color: var(--mist);
+}
+.js .chapter__arrow:hover:not(:disabled) { border-color: var(--marigold); color: var(--marigold); }
+.js .chapter__arrow:disabled { opacity: .35; cursor: default; }
+.js .chapter__arrow .icon { width: 20px; height: 20px; }
+.js .chapter__pause {
+  display: inline-flex; position: absolute; right: 0; top: calc(clamp(2.2rem, 5vw, 3.4rem) - .65rem); min-height: 44px; padding: .2rem .9rem;
+  border-radius: 999px; border: 1px solid var(--teal-line); background: transparent; color: var(--mist-soft); font-weight: 700; font-size: .85rem;
+}
+.js .chapter__pause:hover { color: var(--mist); border-color: var(--mist-soft); }
+
+/* wide screens: two columns per scene, visuals sized to the screen height */
+@media (min-width: 900px) {
+  .js .scope, .js .seg-view { width: min(100%, 54svh, 440px); }
+  .js .flip, .js .xai-row { width: min(100%, 48svh, 460px); }
+  .js .device--live { width: auto; height: min(62svh, 600px); aspect-ratio: 600 / 1298; }
   .js .device--live video { height: 100%; object-fit: cover; }
-  .js .trio .device--phone { width: min(12vw, 21svh); }
-  .js .trio .device--phone:nth-child(2) { width: min(14vw, 25svh); }
+}
+/* phones: one column, scenes start at the top; the step names scroll sideways in one line */
+@media (max-width: 899px) {
+  .js .ch-step { align-content: start; }
+  .js .chapter__steps { align-items: flex-start; scroll-margin-top: calc(var(--head-h) + .8rem); }
+  .js .chapter__mark { padding-right: 0; }
+  .js .chapter__pause { position: static; margin-top: .9rem; }
+  .js .chapter__rail {
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
+    mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  }
+  .js .chapter__rail::-webkit-scrollbar { display: none; }
+}
 
-  /* the phone floats a little while its step is on */
+/* motion: the scene effects run when a scene comes up (cinema.js sets the values) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .chapter__steps { scroll-behavior: smooth; transition: height .45s var(--ease-film); }
+  .js .seg-view { transition: --wipe 1.8s var(--ease-film) .35s; }
+  .js .pipeline { transition: --fill 2.4s linear .2s; }
   .js .ch-step.is-on .device--live { animation: float 6s ease-in-out infinite; }
   .js .ch-step.is-on .scope__sweep { animation: sweep 3.2s linear infinite; }
-
-  /* rail: step names with a progress line */
-  .js .chapter__rail {
-    display: flex; gap: .3rem; justify-content: center; flex-wrap: wrap; position: relative; padding-top: .9rem;
-  }
-  .js .chapter__rail::before, .js .chapter__rail::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 1px; }
-  .js .chapter__rail::before { background: var(--teal-line); }
-  .js .chapter__rail::after { background: var(--marigold); transform-origin: left; transform: scaleX(var(--p, 0)); }
-  .js .chapter__rail button {
-    min-height: 36px; padding: .2rem .8rem; border-radius: 999px; border: 0; background: transparent;
-    color: var(--mist-soft); font-weight: 700; font-size: .85rem;
-  }
-  .js .chapter__rail button:hover { color: var(--mist); }
-  .js .chapter__rail button[aria-current="step"] { color: var(--marigold-ink); background: var(--marigold); }
-  .js .chapter__pause {
-    display: inline-flex; position: absolute; right: 0; top: 1.2rem; min-height: 36px; padding: .2rem .8rem; border-radius: 999px;
-    border: 1px solid var(--teal-line); background: transparent; color: var(--mist-soft); font-weight: 700; font-size: .82rem;
-  }
-  .js .chapter__pause:hover { color: var(--mist); border-color: var(--mist-soft); }
 }
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 @keyframes sweep { to { background-position: 0 110%; } }
 
-/* stacked mode (phones, reduced motion, no JS): plain reveal per step */
+/* the chapter rises in as it enters, like the other blocks */
 @supports ((animation-timeline: view()) and (animation-range: entry)) {
-  @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
-    .ch-step__text, .ch-step__visual { animation: fade-up linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .chapter__stage { animation: fade-up linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
   }
 }

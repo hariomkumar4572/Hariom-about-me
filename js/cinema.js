@@ -161,81 +161,82 @@ export function linkHeroScroll(getDesk) {
 }
 
 /* ---------------------------------------------------------------------
-   Project chapters. In scene mode (CSS decides: wide screen + motion) a
-   sticky stage shows one step at a time; scroll position picks the step
-   and drives the scrubbed effects. Otherwise the steps simply stack.
+   Project chapters: a slider of scenes. Swipe, the arrows, the step names
+   or the arrow keys move between them; the page scrolls past freely.
+   Each scene's effect (wipe, flipbook, pipeline, reel, count-up) runs when
+   it comes up. Without JS the scenes simply stack.
    --------------------------------------------------------------------- */
 export function initChapters({ reducedMotion }) {
-  const sceneQuery = matchMedia('(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
-  const chapters = $$('[data-chapter]').map((el) => setupChapter(el, { reducedMotion, sceneQuery }));
-  if (!chapters.length) return;
-
-  let raf = 0;
-  const tick = () => { raf = 0; for (const c of chapters) c.update(); };
-  const request = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  addEventListener('scroll', request, { passive: true });
-  addEventListener('resize', request);
-  sceneQuery.addEventListener('change', () => { for (const c of chapters) c.reset(); request(); });
-  tick();
+  $$('[data-chapter]').forEach((el) => setupChapter(el, reducedMotion));
 }
 
-function setupChapter(el, { reducedMotion, sceneQuery }) {
-  const track = $('.chapter__track', el);
+function setupChapter(el, reducedMotion) {
+  const track = $('.chapter__steps', el);
   const steps = $$('.ch-step', el);
-  const rail = $$('.chapter__rail button', el);
   const n = steps.length;
-  const videos = $$('video', el);
+  const railList = $('.chapter__rail', el);
+  const rail = $$('.chapter__rail button', el);
+  const prevBtn = $('[data-prev]', el);
+  const nextBtn = $('[data-next]', el);
   const pauseBtn = $('[data-pause]', el);
-  let current = -1, near = false, userPaused = reducedMotion, counted = new WeakSet();
+  const videos = $$('video', el);
+  let current = -1, near = false, userPaused = reducedMotion;
+  const counted = new WeakSet();
+  // the track can take focus, so the arrow keys move between scenes
+  track.tabIndex = 0;
+  track.setAttribute('aria-label', `${railList?.getAttribute('aria-label') || 'Scenes'}: use the arrow keys`);
 
-  // videos: never autoplay with reduced motion (show controls instead); otherwise play the visible one
+  // videos: never autoplay with reduced motion (controls instead); otherwise only the showing scene's video plays
   if (reducedMotion) videos.forEach((v) => { v.controls = true; v.removeAttribute('data-autoplay'); });
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.target === el) { near = e.isIntersecting; if (near) syncVideos(); else videos.forEach((v) => v.pause()); continue; }
-      // stacked mode: play a video while it is on screen
-      if (!sceneQuery.matches) playIf(e.target, e.isIntersecting);
-    }
-  }, { rootMargin: '200px 0px' });
-  io.observe(el);
-  videos.forEach((v) => io.observe(v));
-
   function playIf(v, on) {
-    if (!v.hasAttribute('data-autoplay') || userPaused) { v.pause(); return; }
-    if (on) {
-      if (v.preload === 'none') { v.preload = 'auto'; }
-      v.play().catch(() => { /* autoplay blocked: the poster stays */ });
-    } else v.pause();
+    if (!on || userPaused || !v.hasAttribute('data-autoplay')) { v.pause(); return; }
+    if (v.preload === 'none') v.preload = 'auto';
+    v.play().catch(() => { /* autoplay blocked: the poster stays */ });
   }
-
+  const syncVideos = () => videos.forEach((v) => playIf(v, near && v.closest('.ch-step') === steps[current]));
   pauseBtn?.addEventListener('click', () => {
     userPaused = !userPaused;
     pauseBtn.textContent = userPaused ? 'Play videos' : 'Pause videos';
     syncVideos();
   });
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; syncVideos(); }, { rootMargin: '100px 0px' }).observe(el);
 
-  function syncVideos() {
-    videos.forEach((v) => {
-      const inStep = v.closest('.ch-step');
-      playIf(v, sceneQuery.matches ? near && inStep?.classList.contains('is-on') : isOnScreen(v));
-    });
-  }
+  // phones: the track takes the height of the scene on show, so short scenes leave no gap
+  const narrow = matchMedia('(max-width: 899px)');
+  const fitHeight = () => { track.style.height = narrow.matches && steps[current] ? `${steps[current].offsetHeight}px` : ''; };
+  narrow.addEventListener('change', fitHeight);
+  const stepSizes = new ResizeObserver(fitHeight);
+  steps.forEach((st) => stepSizes.observe(st));
 
-  // rail and keyboard: jump to a step; focusing a link inside a step brings that step up
-  const scrollToStep = (k) => {
-    const top = track.getBoundingClientRect().top + scrollY;
-    const span = track.offsetHeight - innerHeight;
-    const y = top + span * ((k + 0.35) / n);
-    scrollTo({ top: y, behavior: reducedMotion ? 'auto' : 'smooth' });
+  // moving between scenes
+  const go = (k) => {
+    k = Math.max(0, Math.min(n - 1, k));
+    track.scrollTo({ left: k * track.clientWidth, behavior: reducedMotion ? 'auto' : 'smooth' });
   };
-  rail.forEach((b) => b.addEventListener('click', () => scrollToStep(Number(b.dataset.go))));
-  el.addEventListener('focusin', (e) => {
-    if (!sceneQuery.matches) return;
-    const step = e.target.closest('.ch-step');
-    if (step && !step.classList.contains('is-on')) scrollToStep(Number(step.dataset.step));
+  // after a button press on a phone, bring the top of the scene back on screen if it scrolled away
+  const goFromButton = (k) => {
+    go(k);
+    if (narrow.matches && track.getBoundingClientRect().top < 0) track.scrollIntoView({ block: 'start', behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
+  rail.forEach((b) => b.addEventListener('click', () => goFromButton(Number(b.dataset.go))));
+  prevBtn?.addEventListener('click', () => goFromButton(current - 1));
+  nextBtn?.addEventListener('click', () => goFromButton(current + 1));
+  // focus on the track itself: arrow keys step one scene (links inside keep their normal keys)
+  track.addEventListener('keydown', (e) => {
+    if (e.target !== track) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
   });
+  let raf = 0, settle = 0;
+  track.addEventListener('scroll', () => {
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; setStep(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); });
+    // change the height only once the slide has come to rest, so the snap is not disturbed mid-move
+    clearTimeout(settle); settle = setTimeout(fitHeight, 180);
+  }, { passive: true });
+  // keep the same scene in view when the width changes
+  new ResizeObserver(() => { if (current > 0) track.scrollTo({ left: current * track.clientWidth, behavior: 'auto' }); }).observe(track);
 
-  // scrubbed pieces inside steps
+  // scene effects
   const wipe = $('[data-wipe]', el);
   const flip = $('[data-flip]', el);
   const flipFrames = flip ? flip.dataset.frames.split(',') : [];
@@ -245,82 +246,53 @@ function setupChapter(el, { reducedMotion, sceneQuery }) {
   const reel = $('[data-reel]', el);
   const reelImgs = reel ? $$('img', reel) : [];
   if (reel) reel.dataset.ready = '';
+  let loop = 0, lights = [];
+
+  function runEffects(step) {
+    clearInterval(loop); loop = 0;
+    lights.forEach(clearTimeout); lights = [];
+    if (wipe) wipe.style.setProperty('--wipe', reducedMotion || step.contains(wipe) ? 1 : 0);
+    if (flow) {
+      const on = reducedMotion || step.contains(flow);
+      flow.style.setProperty('--fill', on ? 1 : 0);
+      flowItems.forEach((li, j) => {
+        li.classList.remove('is-lit');
+        if (on) lights.push(setTimeout(() => li.classList.add('is-lit'), reducedMotion ? 0 : 250 + j * 380));
+      });
+    }
+    if (reducedMotion) return;
+    const cycle = (fn, ms) => { loop = setInterval(() => { if (near && !document.hidden) fn(); }, ms); };
+    if (flip && step.contains(flip)) {
+      let f = 0;
+      cycle(() => { f = (f + 1) % flipFrames.length; flip.style.setProperty('--f', f); if (flipLabel) flipLabel.textContent = flipFrames[f]; }, 700);
+    }
+    if (reel && step.contains(reel)) {
+      let r = 0;
+      cycle(() => { r = (r + 1) % reelImgs.length; reelImgs.forEach((img, j) => img.classList.toggle('is-on', j === r)); }, 1800);
+    }
+  }
 
   function setStep(k) {
+    k = Math.max(0, Math.min(n - 1, k));
     if (k === current) return;
     current = k;
-    steps.forEach((s, j) => {
-      s.classList.toggle('is-on', j === k);
-      s.classList.toggle('is-past', j < k);
-    });
+    steps.forEach((s, j) => s.classList.toggle('is-on', j === k));
     rail.forEach((b, j) => { if (j === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    if (prevBtn) prevBtn.disabled = k === 0;
+    if (nextBtn) nextBtn.disabled = k === n - 1;
+    el.style.setProperty('--p', n > 1 ? (k / (n - 1)).toFixed(3) : 1);
+    // keep the current step name visible when the names scroll sideways (phones)
+    const b = rail[k];
+    if (b && railList && railList.scrollWidth > railList.clientWidth) {
+      railList.scrollTo({ left: b.offsetLeft - (railList.clientWidth - b.offsetWidth) / 2, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
     const counters = $$('[data-count]', steps[k]);
     if (counters.length && !counted.has(steps[k])) { counted.add(steps[k]); countUp(counters, reducedMotion); }
+    runEffects(steps[k]);
     syncVideos();
   }
-
-  function scrub(k, local) {
-    if (wipe) wipe.style.setProperty('--wipe', k === 1 ? clamp(local * 1.25 - 0.05).toFixed(3) : (k > 1 ? 1 : 0));
-    if (flip) {
-      const f = k === 2 ? Math.min(flipFrames.length - 1, Math.floor(local * flipFrames.length)) : (k > 2 ? flipFrames.length - 1 : 0);
-      flip.style.setProperty('--f', f);
-      if (flipLabel) flipLabel.textContent = flipFrames[f];
-    }
-    if (flow) {
-      const fill = k === 3 ? clamp(local * 1.2) : (k > 3 ? 1 : 0);
-      flow.style.setProperty('--fill', fill.toFixed(3));
-      flowItems.forEach((li, j) => li.classList.toggle('is-lit', fill >= (j + 0.3) / flowItems.length));
-    }
-    if (reel) {
-      const r = Math.min(reelImgs.length - 1, Math.floor(clamp(local) * reelImgs.length));
-      reelImgs.forEach((img, j) => img.classList.toggle('is-on', j === r));
-    }
-  }
-
-  function update() {
-    if (!sceneQuery.matches) return;
-    const r = track.getBoundingClientRect();
-    const span = Math.max(1, r.height - innerHeight);
-    const p = clamp(-r.top / span);
-    const x = p * n;
-    const k = Math.min(n - 1, Math.floor(x));
-    el.style.setProperty('--p', p.toFixed(4));
-    setStep(k);
-    scrub(k, x - k);
-  }
-
-  function reset() {
-    current = -1;
-    steps.forEach((s) => s.classList.remove('is-on', 'is-past'));
-    if (!sceneQuery.matches) {
-      // stacked: everything is final and visible
-      if (wipe) wipe.style.setProperty('--wipe', 1);
-      if (flow) { flow.style.setProperty('--fill', 1); flowItems.forEach((li) => li.classList.add('is-lit')); }
-      if (reel) reelImgs.forEach((img, j) => img.classList.toggle('is-on', j === 0));
-      $$('[data-count]', el).forEach((d) => { d.textContent = Number(d.dataset.count).toFixed(Number(d.dataset.dec || 0)); });
-      syncVideos();
-    }
-  }
-  reset();
-
-  // stacked mode: the flipbook and the admin reel still play, gently, while on screen
-  if (!reducedMotion) {
-    let timer = 0, f = 0, r = 0;
-    const loop = () => {
-      if (sceneQuery.matches) return;
-      if (flip && isOnScreen(flip)) { f = (f + 1) % flipFrames.length; flip.style.setProperty('--f', f); if (flipLabel) flipLabel.textContent = flipFrames[f]; }
-      if (reel && isOnScreen(reel)) { r = (r + 1) % reelImgs.length; reelImgs.forEach((img, j) => img.classList.toggle('is-on', j === r)); }
-    };
-    timer = setInterval(loop, 1100);
-    void timer;
-  }
-
-  return { update, reset };
-}
-
-function isOnScreen(node) {
-  const r = node.getBoundingClientRect();
-  return r.bottom > 0 && r.top < innerHeight && r.width > 0;
+  setStep(0);
+  fitHeight();
 }
 
 /* count a metric up to its value (it is already in the HTML, so nothing is lost without JS) */

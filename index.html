@@ -158,8 +158,8 @@
           <p>Two major projects with full case studies: EchoAI, explainable deep learning for heart ultrasound, and ApnaGo, a full-stack bus app. Then an interview agent built on Gemini, a machine learning study and a hospital token system.</p>
         </header>
 
-        <!-- ===== Featured: the two major projects as scroll-driven chapters. Each also has its own case-study page.
-             Wide screens with motion: a sticky stage that changes scene as you scroll. Otherwise: the steps simply stack. ===== -->
+        <!-- ===== Featured: the two major projects, each as a slider of scenes (swipe, arrows or step names).
+             The page scrolls past freely. Without JS the scenes simply stack. Each also has its own case-study page. ===== -->
         <div class="featured">
 
           <!-- ================= EchoAI ================= -->
@@ -174,7 +174,7 @@
                       <p class="feat__kicker">AI · Deep learning · Explainable AI · College team project</p>
                       <h3 id="f1-title" class="ch-title">EchoAI <span class="feat__full">An Explainable Multi-Task Deep Learning Framework for Automated Echocardiography Analysis</span></h3>
                       <p>Reads heart ultrasound images and videos: a U-Net outlines the left ventricle, Grad-CAM and Integrated Gradients show what the model looked at, and a FastAPI + React app runs it all. EF estimation with R(2+1)D-18 is still training.</p>
-                      <p class="ch-scroll-hint js-only" aria-hidden="true">Scroll to play the story</p>
+                      <p class="ch-scroll-hint js-only" aria-hidden="true">Swipe or use the arrows to see more</p>
                     </div>
                     <figure class="ch-step__visual">
                       <div class="scope">
@@ -193,7 +193,7 @@
                     <div class="ch-step__text">
                       <p class="ch-kicker">01 · Segmentation</p>
                       <h4 class="ch-h">Outlining the left ventricle</h4>
-                      <p>A U-Net labels every pixel with one of the three CAMUS classes: the cavity, the heart wall and the atrium. Scroll to sweep the prediction across the image.</p>
+                      <p>A U-Net labels every pixel with one of the three CAMUS classes: the cavity, the heart wall and the atrium. Watch the prediction sweep across the image.</p>
                       <p class="ch-note">Shown: EchoAI’s U-Net code on a synthetic look-alike image (a smoke-test model). The real test scores come at the end.</p>
                     </div>
                     <figure class="ch-step__visual">
@@ -215,7 +215,7 @@
                     <div class="ch-step__text">
                       <p class="ch-kicker">02 · Explainable AI</p>
                       <h4 class="ch-h">Showing where the model looked</h4>
-                      <p>Grad-CAM turns the gradients inside the network into a heat map. Scroll to step through a video frame by frame: warm colours mark what the EF model was most sensitive to.</p>
+                      <p>Grad-CAM turns the gradients inside the network into a heat map. Here a video steps through frame by frame: warm colours mark what the EF model was most sensitive to.</p>
                       <p class="ch-note">Real output of EchoAI’s Grad-CAM and Integrated Gradients code, run on synthetic data with smoke-test models. It shows model sensitivity, not clinical reasoning.</p>
                     </div>
                     <figure class="ch-step__visual">
@@ -276,13 +276,17 @@
                     </figure>
                   </li>
                 </ol>
-                <ol class="chapter__rail js-only" aria-label="EchoAI chapter steps">
+                <div class="chapter__controls js-only">
+                  <button type="button" class="chapter__arrow" data-prev aria-label="Previous EchoAI scene"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                  <ol class="chapter__rail" aria-label="EchoAI scenes">
                   <li><button type="button" data-go="0">Overview</button></li>
                   <li><button type="button" data-go="1">Segmentation</button></li>
                   <li><button type="button" data-go="2">Explainable AI</button></li>
                   <li><button type="button" data-go="3">Workflow</button></li>
                   <li><button type="button" data-go="4">Results</button></li>
-                </ol>
+                  </ol>
+                  <button type="button" class="chapter__arrow" data-next aria-label="Next EchoAI scene"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
+                </div>
                 <button class="chapter__pause js-only" type="button" data-pause>Pause videos</button>
               </div>
             </div>
@@ -434,7 +438,9 @@
                     </figure>
                   </li>
                 </ol>
-                <ol class="chapter__rail js-only" aria-label="ApnaGo chapter steps">
+                <div class="chapter__controls js-only">
+                  <button type="button" class="chapter__arrow" data-prev aria-label="Previous ApnaGo scene"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                  <ol class="chapter__rail" aria-label="ApnaGo scenes">
                   <li><button type="button" data-go="0">Overview</button></li>
                   <li><button type="button" data-go="1">Sign in</button></li>
                   <li><button type="button" data-go="2">Find a bus</button></li>
@@ -442,7 +448,9 @@
                   <li><button type="button" data-go="4">ID and wallet</button></li>
                   <li><button type="button" data-go="5">Admin</button></li>
                   <li><button type="button" data-go="6">Driver and conductor</button></li>
-                </ol>
+                  </ol>
+                  <button type="button" class="chapter__arrow" data-next aria-label="Next ApnaGo scene"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
+                </div>
                 <button class="chapter__pause js-only" type="button" data-pause>Pause videos</button>
               </div>
             </div>
